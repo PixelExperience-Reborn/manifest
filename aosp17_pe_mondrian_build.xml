@@ -71,14 +71,14 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="63d52de05896f9d4b3b02728a6ab33562dfa955f"
-           upstream="refs/heads/bringup/a17-mondrian-oem-vendor-os3-20261125"
+           revision="295e63a8f4c73d230759a9263d0ad4361612a4db"
+           upstream="refs/heads/bringup/a17-mondrian-tester-fixes-20261128"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="6bd115bb79d4dd40452adf37eec1636f73ab6df5"
-           upstream="refs/heads/bringup/a17-mondrian-oem-vendor-os3-20261125"
+           revision="d021eb0c66bf357748a42e55ec3ab714a092be28"
+           upstream="refs/heads/bringup/a17-mondrian-tester-fixes-20261128"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -87,14 +87,14 @@
   <project path="vendor/xiaomi/sm8450-common"
            name="proprietary_vendor_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="b0ea49ec87448402f4082255522bf0155c9582d1"
-           upstream="refs/heads/bringup/a17-mondrian-oem-vendor-os3-20261125"
+           revision="05c9ff9b2a15d03576333c3e25f90754dfadab72"
+           upstream="refs/heads/bringup/a17-mondrian-tester-fixes-20261128"
            groups="device,mondrian" />
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="e6704a7420bcf9e5bff337e8bf85668bf54a2eda"
-           upstream="refs/heads/bringup/a17-mondrian-oem-vendor-os3-20261125"
+           revision="5906f9f07c20e34f93daa7bfcc7c9aabd67d99f9"
+           upstream="refs/heads/bringup/a17-mondrian-tester-fixes-20261128"
            groups="device,mondrian" />
 
   <!-- Prebuilt kernel release of our kernel CI (Image, Cape DTBs, dtbo.img,
