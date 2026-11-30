@@ -71,7 +71,7 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="09f1df55d1aa7d263abb53cbf6b42ecace9f5761"
+           revision="fd6a37d52ead6ca163790b84c0bbdb10c77f2fc7"
            upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
@@ -124,7 +124,7 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="e912dd2432caa0e770bc870a4b1faabf723ff3b7"
+           revision="27293eb0d4f3aac90ee04fbe0e37e6d498ed05dd"
            upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
@@ -179,7 +179,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="945fe5ea07a93b7244b0c1e72dc2df12149e5747" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="b2f91156cfa617a921c12e338ad642d04bcf7589" upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/services/Telephony" />
   <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="555675f21f0e9ca1a32ad6171503e079a1f828e3" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telecomm" />
