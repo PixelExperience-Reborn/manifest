@@ -149,6 +149,14 @@ class CameraAppPinTest(unittest.TestCase):
         self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
         self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-power-aidl-v3-")
 
+    def test_qualcomm_vibrator_is_the_mondrian_review_branch(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(TOOLS.parent / "aosp17_pe_mondrian_build.xml").getroot()
+        project = next(e for e in root.iter("project") if e.get("path") == "vendor/qcom/opensource/vibrator")
+        self.assertEqual(project.get("name"), "vendor_qcom_opensource_vibrator")
+        self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
+        self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-mondrian-vibrator-")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -43,6 +43,8 @@ ADDED = {
     "hardware/xiaomi": "android_hardware_xiaomi",
     # Qualcomm power HAL (AIDL power 3) built with Soong for Android 17.
     "vendor/qcom/opensource/power": "vendor_qcom_opensource_power",
+    # Qualcomm vibrator HAL (AIDL vibrator 2) of the mondrian review branch.
+    "vendor/qcom/opensource/vibrator": "vendor_qcom_opensource_vibrator",
 }
 # The prebuilt kernel release lives on the default branch of its repository.
 KERNEL_RELEASE = ("device/xiaomi/mondrian-kernel", "android_device_xiaomi_mondrian-kernel")
