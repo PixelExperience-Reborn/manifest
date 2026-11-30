@@ -179,7 +179,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="b2f91156cfa617a921c12e338ad642d04bcf7589" upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="bba04c20cdc9a84b82244db45bd5983412f11e96" upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/services/Telephony" />
   <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="555675f21f0e9ca1a32ad6171503e079a1f828e3" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telecomm" />
