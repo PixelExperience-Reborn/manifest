@@ -140,6 +140,15 @@ class CameraAppPinTest(unittest.TestCase):
         self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
         self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-xiaomi-telephony-stub-")
 
+    def test_qualcomm_power_is_the_soong_port_branch(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(TOOLS.parent / "aosp17_pe_mondrian_build.xml").getroot()
+        project = next(e for e in root.iter("project") if e.get("path") == "vendor/qcom/opensource/power")
+        self.assertEqual(project.get("name"), "vendor_qcom_opensource_power")
+        self.assertEqual(project.get("remote"), "reborn-mondrian")
+        self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
+        self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-power-aidl-v3-")
+
 
 if __name__ == "__main__":
     unittest.main()

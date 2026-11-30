@@ -41,6 +41,8 @@ ADDED = {
     "vendor/codeaurora/telephony": "vendor_codeaurora_telephony",
     # xiaomi-telephony-stub, a boot jar of sm8450-common (root Soong namespace).
     "hardware/xiaomi": "android_hardware_xiaomi",
+    # Qualcomm power HAL (AIDL power 3) built with Soong for Android 17.
+    "vendor/qcom/opensource/power": "vendor_qcom_opensource_power",
 }
 # The prebuilt kernel release lives on the default branch of its repository.
 KERNEL_RELEASE = ("device/xiaomi/mondrian-kernel", "android_device_xiaomi_mondrian-kernel")

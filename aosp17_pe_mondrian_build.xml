@@ -207,6 +207,11 @@
        HyperOS, called by the stock IMS apps), as in LineageOS
        hardware/xiaomi; on the boot classpath, so outside any Soong namespace. -->
   <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="reborn-mondrian" revision="120e474a0a71866488501bd06b77ff4b119e9ed4" upstream="refs/heads/port/a17-xiaomi-telephony-stub-20261128" groups="pdk" />
+  <!-- Qualcomm power HAL (vendor/qcom/opensource/power): the AIDL power 3
+       service of the PE fourteen branch, built with Soong for Android 17
+       (android.hardware.power-service-qti). Android 17 needs an IPower
+       service; the stock one is AIDL power 1, below FCM level 7. -->
+  <project path="vendor/qcom/opensource/power" name="vendor_qcom_opensource_power" remote="reborn-mondrian" revision="08ab3dcb734fe867abc4c2ebd7bbad1309e7042c" upstream="refs/heads/port/a17-power-aidl-v3-20261126" groups="pdk" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="8a3087e1b9cdc597cc3ecafa168350973d1b9be7" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
