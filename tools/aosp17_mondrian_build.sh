@@ -100,6 +100,14 @@ fi
 mkdir -p "$TREE/.cache"
 python3 device/xiaomi/sm8450-common/tools/extract_proprietary.py \
     --work "$TREE/.cache" --cache "$TREE/.cache/ota-images" 2>&1 | tee "$LOGS/proprietary.log"
+# Gboard of the GApps edition: reproduced from the official Pixel OTA pinned
+# in vendor/aosp/gboard/gboard-source.json (only the APK's blocks are
+# downloaded, about 40 MB), hash-checked and cached. Before lunch: the
+# product configuration installs it only when the APK is there.
+if [[ -f vendor/aosp/gboard/extract_gboard.py ]]; then
+    python3 vendor/aosp/gboard/extract_gboard.py --cache "$TREE/.cache/gboard" 2>&1 \
+        | tee "$LOGS/gboard.log"
+fi
 if [[ -d vendor/gapps ]] && git -C vendor/gapps lfs ls-files | grep -q ' - '; then
     echo "::error::vendor/gapps still has Git LFS pointers instead of files; run git lfs pull there"
     exit 1
