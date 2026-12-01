@@ -218,7 +218,7 @@
        on the qcom-hv-haptics EV_FF device of the stock kernel. -->
   <project path="vendor/qcom/opensource/vibrator" name="vendor_qcom_opensource_vibrator" remote="reborn-mondrian" revision="73a3a8803f22ed1ee555da56cc6411c2bff285bd" upstream="refs/heads/port/a17-mondrian-vibrator-aidl-offload-safety-20261108" groups="pdk" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="bb84af77c314fcaa0390a6896b2c4c24c347b599" upstream="refs/heads/bringup/a17-mondrian-min-brightness-20261201" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="10b828566fec7adab491791351706f7ace9e9a1b" upstream="refs/heads/bringup/a17-mondrian-min-brightness-20261201" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
