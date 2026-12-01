@@ -179,7 +179,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="3168e116bdfb40bd713cfb7e5fbc4dfc11325c68" upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="574ac6235a40b60772d64680c90d2a30a60106a2" upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/services/Telephony" />
   <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="555675f21f0e9ca1a32ad6171503e079a1f828e3" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telecomm" />
@@ -218,7 +218,7 @@
        on the qcom-hv-haptics EV_FF device of the stock kernel. -->
   <project path="vendor/qcom/opensource/vibrator" name="vendor_qcom_opensource_vibrator" remote="reborn-mondrian" revision="73a3a8803f22ed1ee555da56cc6411c2bff285bd" upstream="refs/heads/port/a17-mondrian-vibrator-aidl-offload-safety-20261108" groups="pdk" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="eff2687df528d51e283a16da6652e9236f974e3b" upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="bb48687a174bd21350336380f320c9adfe7b72d2" upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
