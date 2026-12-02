@@ -87,14 +87,14 @@
   <project path="vendor/xiaomi/sm8450-common"
            name="proprietary_vendor_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="a2eb82053f08154d26a2ae1f94dad7baff7b9f70"
-           upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130"
+           revision="007d189648a10000ab78f44b87339c7b691e2284"
+           upstream="refs/heads/bringup/a17-mondrian-media-cape-20261202"
            groups="device,mondrian" />
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="02be39b9bea34f7eb9af0f25e2db5388f6b333d6"
-           upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130"
+           revision="d5555e03e68b88a6862522ccf96a87aaf6eca258"
+           upstream="refs/heads/bringup/a17-mondrian-fingerprint-20261202"
            groups="device,mondrian" />
 
   <!-- Prebuilt kernel release of our kernel CI (Image, Cape DTBs, dtbo.img,
