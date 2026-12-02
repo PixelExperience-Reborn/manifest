@@ -87,8 +87,8 @@
   <project path="vendor/xiaomi/sm8450-common"
            name="proprietary_vendor_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="a2eb82053f08154d26a2ae1f94dad7baff7b9f70"
-           upstream="refs/heads/bringup/a17-mondrian-stable-boot-20261130"
+           revision="007d189648a10000ab78f44b87339c7b691e2284"
+           upstream="refs/heads/bringup/a17-mondrian-media-cape-20261202"
            groups="device,mondrian" />
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
