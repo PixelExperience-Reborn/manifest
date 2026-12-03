@@ -77,7 +77,7 @@
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="7a943a3ef22b2790abdc5d12e69b150c9ec95d77"
+           revision="e55ea310df9e4b3b2ef5edf50bde4871703a7517"
            upstream="refs/heads/bringup/a17-mondrian-wifi-bands-20261202"
            groups="device,mondrian" />
 
