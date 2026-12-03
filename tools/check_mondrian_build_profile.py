@@ -26,6 +26,7 @@ PINNED = {
 # recorded branch.
 EXTERNAL = {
     "vendor/gapps": ("vendor_gapps", "mindthegapps", "refs/heads/cinnamonbun"),
+    "packages/apps/Recorder": ("android_packages_apps_Recorder", "lineage", "refs/heads/lineage-24.0"),
 }
 # Applications the build profile adds to the source-audit profile: an
 # organization commit of a recorded port branch each.

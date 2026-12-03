@@ -71,14 +71,14 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="ebf4914b636405f0f402a1bae093de0e173d6afa"
+           revision="9645da2bb3afff4b1dae66f060b2938ca50bbbab"
            upstream="refs/heads/bringup/a17-mondrian-fingerprint-nfc-20261202"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="7e770bcf20ce9687aa8727b3c54790605e0da01c"
-           upstream="refs/heads/bringup/a17-mondrian-fingerprint-20261202"
+           revision="cbaa5de049739087d65c56fec53f3cbd5a6a6b36"
+           upstream="refs/heads/bringup/a17-mondrian-wifi-bands-20261202"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -134,8 +134,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="e2c1bf96fbcb740bd04d11f57e8d88e21770492c"
-           upstream="refs/heads/bringup/a17-mondrian-pe-fixes-20261202" />
+           revision="2ebb89e03d93cc93a5fbb57c6423084b28fe6186"
+           upstream="refs/heads/bringup/a17-mondrian-gesture-nav-20261202" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
@@ -171,7 +171,7 @@
   <remove-project name="art" />
   <project path="art" name="art" remote="reborn-mondrian" revision="a3eee23d8f5a9031e871186782faacd444de9596" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="bionic" />
-  <project path="bionic" name="bionic" remote="reborn-mondrian" revision="6ea1784ada98b812c1ee7b4879d1a7ca95e55b94" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
+  <project path="bionic" name="bionic" remote="reborn-mondrian" revision="6675ddd1661f5204ab56fca57a27f1f70222f3f9" upstream="refs/heads/bringup/a17-mondrian-spawn-cloexec-asb-20261202" groups="pdk" />
   <remove-project name="frameworks_av" />
   <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="a6d64b53ee9b8ef5f4ba8b741281f5f2c67042e2" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
   <remove-project name="frameworks_native" />
@@ -228,10 +228,10 @@
        vibrator 2 service of the PE fourteen branch with the fixes of the
        mondrian review branch (Glink errno and EOF, pattern buffer ownership),
        on the qcom-hv-haptics EV_FF device of the stock kernel. -->
-  <project path="vendor/qcom/opensource/vibrator" name="vendor_qcom_opensource_vibrator" remote="reborn-mondrian" revision="73a3a8803f22ed1ee555da56cc6411c2bff285bd" upstream="refs/heads/port/a17-mondrian-vibrator-aidl-offload-safety-20261108" groups="pdk" />
+  <project path="vendor/qcom/opensource/vibrator" name="vendor_qcom_opensource_vibrator" remote="reborn-mondrian" revision="0e932e4453f390d2e03d0ac58d770324f5accaea" upstream="refs/heads/port/a17-mondrian-vibrator-primitives-20261202" groups="pdk" />
   <!-- Launcher3 of AOSP 17 with the hotseat search bar width on phone grids. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="27b803642f8cd2e0093f3476d81d31cffcf3f6fc" upstream="refs/heads/bringup/a17-mondrian-hotseat-qsb-20261202" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="cf05c9e290b1925edd8f4e8a70f2b0d62aa6eb27" upstream="refs/heads/bringup/a17-mondrian-launcher-options-20261202" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="b59ef91937eaf65b3d649ed6e249ff4f57114dbd" upstream="refs/heads/bringup/a17-mondrian-nfc-icon-20261202" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
