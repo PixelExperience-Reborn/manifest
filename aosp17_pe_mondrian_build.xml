@@ -71,7 +71,7 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="79d2b9a1a47ee3a0f5ee9be403be65514caf19a1"
+           revision="f3c5df5db16818808ab981fef5623cb71f0ebbc8"
            upstream="refs/heads/bringup/a17-mondrian-fingerprint-nfc-20261202"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
@@ -175,7 +175,7 @@
   <remove-project name="frameworks_av" />
   <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="a6d64b53ee9b8ef5f4ba8b741281f5f2c67042e2" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
   <remove-project name="frameworks_native" />
-  <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="d473c6642c3e21336eccf395a4c408a386b2d945" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
+  <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="ea4275bc3b7e0887b5aea1b2e7d8729999bec53b" upstream="refs/heads/bringup/a17-mondrian-sf-backpressure-20261203" groups="pdk,sysui-studio" />
   <remove-project name="hardware_interfaces" />
   <project path="hardware/interfaces" name="hardware_interfaces" remote="reborn-mondrian" revision="1a7a10958f2c6d7a3f22d260ba4769d339a531b5" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
   <remove-project name="packages_modules_adb" />
