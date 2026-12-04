@@ -134,7 +134,7 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="0384142e267ee8b2fa819d29dc4b20bd654b9007"
+           revision="f2ae36e90913707425d9d1961c783cf418ce7001"
            upstream="refs/heads/bringup/a17-mondrian-gesture-nav-20261202" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
