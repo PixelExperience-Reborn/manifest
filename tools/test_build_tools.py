@@ -159,17 +159,19 @@ class CameraAppPinTest(unittest.TestCase):
 
 
 class WorktreeRestoreTest(unittest.TestCase):
-    """A project whose checkout was cut short gets its tracked files back."""
+    """Missing files come back; the build server's own changes stay."""
 
     RESTORE = TOOLS / "restore_worktree.sh"
+    NAME = "external/google-cloud-java"
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.project = Path(self.tmp.name) / "google-cloud-java"
-        kms = self.project / "java-kms" / "google-cloud-kms"
-        kms.mkdir(parents=True)
-        (kms / "Android.bp").write_text('java_library_host { name: "google-cloud-kms" }\n')
-        (self.project / "README.md").write_text("readme\n")
+        self.bp = self.project / "java-kms" / "google-cloud-kms" / "Android.bp"
+        self.bp.parent.mkdir(parents=True)
+        self.bp.write_text('java_library_host { name: "google-cloud-kms" }\n')
+        self.config = self.project / "config.go"
+        self.config.write_text("func NinjaBin() string {\n")
         self.git("init", "-q")
         self.git("add", "-A")
         self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "c")
@@ -181,29 +183,56 @@ class WorktreeRestoreTest(unittest.TestCase):
         subprocess.run(["git", *args], cwd=self.project, check=True, capture_output=True)
 
     def restore(self):
-        env = {"PATH": "/usr/bin:/bin", "HOME": self.tmp.name, "REPO_PATH": "external/google-cloud-java"}
+        env = {"PATH": "/usr/bin:/bin", "HOME": self.tmp.name, "REPO_PATH": self.NAME}
         p = subprocess.run(["bash", str(self.RESTORE)], cwd=self.project, env=env,
                            capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)
         return p.stdout
 
-    def test_files_of_an_interrupted_checkout_are_restored(self):
-        bp = self.project / "java-kms" / "google-cloud-kms" / "Android.bp"
-        bp.unlink()
+    def test_missing_files_are_restored_and_server_changes_kept(self):
+        self.bp.unlink()
+        patched = "func NinjaBin() string {/* SRA custom ninja begin */\n"
+        self.config.write_text(patched)
+        (self.project / "extracted.so").write_bytes(b"\x7fELF")
+        self.assertEqual(self.restore(), f"restored: {self.NAME} (1 missing files)\n")
+        self.assertIn("google-cloud-kms", self.bp.read_text())
+        self.assertEqual(self.config.read_text(), patched)
+        self.assertTrue((self.project / "extracted.so").exists())
+
+    def test_changed_files_alone_are_left_as_they_are(self):
+        self.config.write_text("func NinjaBin() string {/* SRA */\n")
+        self.assertEqual(self.restore(), "")
+        self.assertIn("SRA", self.config.read_text())
+
+    def test_checkout_cut_short_is_put_back_to_head(self):
+        self.bp.unlink()
+        self.config.write_text("partly written")
         (self.project / ".git" / "index.lock").write_text("")
-        self.assertEqual(self.restore(), "restored: external/google-cloud-java\n")
-        self.assertIn("google-cloud-kms", bp.read_text())
+        self.assertEqual(self.restore(), f"restored: {self.NAME} (interrupted checkout)\n")
+        self.assertTrue(self.bp.exists())
+        self.assertEqual(self.config.read_text(), "func NinjaBin() string {\n")
         self.assertFalse((self.project / ".git" / "index.lock").exists())
 
-    def test_changed_tracked_files_are_restored_and_untracked_files_kept(self):
-        (self.project / "README.md").write_text("local edit\n")
-        (self.project / "extracted.so").write_bytes(b"\x7fELF")
-        self.assertEqual(self.restore(), "restored: external/google-cloud-java\n")
-        self.assertEqual((self.project / "README.md").read_text(), "readme\n")
-        self.assertTrue((self.project / "extracted.so").exists())
+    def test_first_checkout_cut_short_without_index_is_put_back(self):
+        self.bp.unlink()
+        (self.project / ".git" / "index").unlink()
+        self.assertEqual(self.restore(), f"restored: {self.NAME} (interrupted checkout)\n")
+        self.assertTrue(self.bp.exists())
 
     def test_complete_tree_is_left_alone(self):
         self.assertEqual(self.restore(), "")
+
+    def test_many_missing_files_go_through_stdin(self):
+        many = self.project / "many"
+        many.mkdir()
+        for i in range(3000):
+            (many / f"{'f' * 200}{i}").write_text("x")
+        self.git("add", "-A")
+        self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "many")
+        for f in many.iterdir():
+            f.unlink()
+        self.assertEqual(self.restore(), f"restored: {self.NAME} (3000 missing files)\n")
+        self.assertEqual(len(list(many.iterdir())), 3000)
 
     def test_build_script_checks_every_project_after_repo_sync(self):
         script = SCRIPT.read_text()
@@ -211,6 +240,18 @@ class WorktreeRestoreTest(unittest.TestCase):
         self.assertLess(script.index("repo sync -c"), check)
         self.assertLess(check, script.index("git -C vendor/gapps lfs pull"))
         self.assertLess(check, script.index("extract_proprietary.py"))
+
+
+class ServerNinjaTest(unittest.TestCase):
+    """A build that would go around the server's ninja does not start."""
+
+    def test_build_stops_before_lunch_without_the_server_ninja_patch(self):
+        script = SCRIPT.read_text()
+        guard = script.index("! grep -q 'CUSTOM_NINJA_BIN' build/soong/ui/build/config.go")
+        self.assertIn('if [[ -n "${CUSTOM_NINJA_BIN:-}" ]]', script[guard - 60:guard])
+        self.assertLess(guard, script.index("source build/envsetup.sh"))
+        self.assertNotIn("git reset -q --hard HEAD\n    echo \"restored: $name\"\n",
+                         (TOOLS / "restore_worktree.sh").read_text())
 
 
 if __name__ == "__main__":

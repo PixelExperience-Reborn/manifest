@@ -134,6 +134,14 @@ summary "- manifest: \`$MANIFEST_BRANCH\` / \`$MANIFEST_FILE\`, projects: $(grep
 for var in USE_RBE SOONG_NINJA CUSTOM_NINJA_BIN BASH_ENV; do
     echo "server environment: $var=${!var-<unset>}"
 done
+# The server runs every build through its own ninja (CUSTOM_NINJA_BIN, its
+# build scheduler) and stops a build that goes around it. It patches
+# build/soong/ui/build/config.go for that; without the patch Soong runs the
+# prebuilt ninja and the server stops the build half-way. Stop here instead.
+if [[ -n "${CUSTOM_NINJA_BIN:-}" ]] && ! grep -q 'CUSTOM_NINJA_BIN' build/soong/ui/build/config.go; then
+    echo "::error::the server sets CUSTOM_NINJA_BIN=$CUSTOM_NINJA_BIN, but build/soong/ui/build/config.go does not use it (the server's own patch of it is missing); the server would stop this build"
+    exit 1
+fi
 # Builds of the organization's build server are the official ones.
 export CUSTOM_BUILD_TYPE=OFFICIAL
 
