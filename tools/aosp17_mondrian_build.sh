@@ -90,6 +90,12 @@ if [[ "$DO_SYNC" == "true" ]]; then
     # The tree belongs to CI only: discard local edits so every build matches the manifest.
     repo sync -c -j"$jobs" --no-tags --no-clone-bundle --optimized-fetch --retry-fetches=3 \
         --force-sync --force-remove-dirty 2>&1 | tee "$LOGS/repo-sync.log"
+    # repo sync does not repair a project whose HEAD is already at its pinned
+    # commit, even when files of it are missing (a checkout cut short by a
+    # cancelled job): put back the tracked files of every project.
+    repo forall -j"$jobs" -c "bash '$SCRIPT_DIR/restore_worktree.sh'" 2>&1 \
+        | tee "$LOGS/worktree-check.log"
+    echo "worktree check: $(grep -c '^restored: ' "$LOGS/worktree-check.log" || true) project(s) restored"
     # MindTheGapps keeps its APEX and APK files in Git LFS.
     git -C vendor/gapps lfs install --local >/dev/null
     git -C vendor/gapps lfs pull 2>&1 | tee "$LOGS/gapps-lfs.log"

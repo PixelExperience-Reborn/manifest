@@ -158,5 +158,60 @@ class CameraAppPinTest(unittest.TestCase):
         self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-mondrian-vibrator-")
 
 
+class WorktreeRestoreTest(unittest.TestCase):
+    """A project whose checkout was cut short gets its tracked files back."""
+
+    RESTORE = TOOLS / "restore_worktree.sh"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.project = Path(self.tmp.name) / "google-cloud-java"
+        kms = self.project / "java-kms" / "google-cloud-kms"
+        kms.mkdir(parents=True)
+        (kms / "Android.bp").write_text('java_library_host { name: "google-cloud-kms" }\n')
+        (self.project / "README.md").write_text("readme\n")
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "c")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args):
+        subprocess.run(["git", *args], cwd=self.project, check=True, capture_output=True)
+
+    def restore(self):
+        env = {"PATH": "/usr/bin:/bin", "HOME": self.tmp.name, "REPO_PATH": "external/google-cloud-java"}
+        p = subprocess.run(["bash", str(self.RESTORE)], cwd=self.project, env=env,
+                           capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        return p.stdout
+
+    def test_files_of_an_interrupted_checkout_are_restored(self):
+        bp = self.project / "java-kms" / "google-cloud-kms" / "Android.bp"
+        bp.unlink()
+        (self.project / ".git" / "index.lock").write_text("")
+        self.assertEqual(self.restore(), "restored: external/google-cloud-java\n")
+        self.assertIn("google-cloud-kms", bp.read_text())
+        self.assertFalse((self.project / ".git" / "index.lock").exists())
+
+    def test_changed_tracked_files_are_restored_and_untracked_files_kept(self):
+        (self.project / "README.md").write_text("local edit\n")
+        (self.project / "extracted.so").write_bytes(b"\x7fELF")
+        self.assertEqual(self.restore(), "restored: external/google-cloud-java\n")
+        self.assertEqual((self.project / "README.md").read_text(), "readme\n")
+        self.assertTrue((self.project / "extracted.so").exists())
+
+    def test_complete_tree_is_left_alone(self):
+        self.assertEqual(self.restore(), "")
+
+    def test_build_script_checks_every_project_after_repo_sync(self):
+        script = SCRIPT.read_text()
+        check = script.index("repo forall -j\"$jobs\" -c \"bash '$SCRIPT_DIR/restore_worktree.sh'\"")
+        self.assertLess(script.index("repo sync -c"), check)
+        self.assertLess(check, script.index("git -C vendor/gapps lfs pull"))
+        self.assertLess(check, script.index("extract_proprietary.py"))
+
+
 if __name__ == "__main__":
     unittest.main()
