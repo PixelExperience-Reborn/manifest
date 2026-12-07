@@ -229,9 +229,11 @@
        mondrian review branch (Glink errno and EOF, pattern buffer ownership),
        on the qcom-hv-haptics EV_FF device of the stock kernel. -->
   <project path="vendor/qcom/opensource/vibrator" name="vendor_qcom_opensource_vibrator" remote="reborn-mondrian" revision="0e932e4453f390d2e03d0ac58d770324f5accaea" upstream="refs/heads/port/a17-mondrian-vibrator-primitives-20261202" groups="pdk" />
-  <!-- Launcher3 of AOSP 17 with the hotseat search bar width on phone grids. -->
+  <!-- Launcher3 of AOSP 17: the hotseat search bar width on phone grids, the
+       settings of the home screen search bar, and the Pixel layout of the
+       themed search bar and of the all apps search box. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="ae221ed028ade3b8d20b7c40c74cf156417de711" upstream="refs/heads/bringup/a17-mondrian-launcher-options-20261202" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="a9991639f2b09057d093b9ae4a3fec2045c5cf1a" upstream="refs/heads/bringup/a17-mondrian-launcher-options-20261202" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="86ff122cc561e9f9e2c1b15f465cfe0a1530a68b" upstream="refs/heads/bringup/a17-mondrian-nfc-icon-20261202" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
