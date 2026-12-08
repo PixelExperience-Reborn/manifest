@@ -134,8 +134,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="ea4fa90d9c2e67fbc251cb3855d759ca1230a10c"
-           upstream="refs/heads/bringup/a17-mondrian-aosp-webview-20261208" />
+           revision="ee8812ee80a427852260e45514255e4ab8c5eada"
+           upstream="refs/heads/bringup/a17-mondrian-charging-sound-20261208" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
