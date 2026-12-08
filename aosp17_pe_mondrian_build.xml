@@ -134,8 +134,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="688105821030ab1cad9b0e5225e7a981964278e5"
-           upstream="refs/heads/bringup/a17-mondrian-google-apps-20261208" />
+           revision="01c22c55ecaba6c3561a3e2d5bf678d44a4ba947"
+           upstream="refs/heads/bringup/a17-mondrian-circle-to-search-20261208" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
@@ -233,9 +233,9 @@
        settings of the home screen search bar, and the Pixel layout of the
        themed search bar and of the all apps search box. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="a9991639f2b09057d093b9ae4a3fec2045c5cf1a" upstream="refs/heads/bringup/a17-mondrian-launcher-options-20261202" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="c9c751a361ec1b6cd22bf58f06851a133c544440" upstream="refs/heads/bringup/a17-mondrian-circle-to-search-20261208" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="bb48e504319bb42b609cd4b8231318514978c1bc" upstream="refs/heads/bringup/a17-mondrian-theme-colors-20261208" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="4979699efc0976e057136626ee464b4bab09732b" upstream="refs/heads/bringup/a17-mondrian-circle-to-search-20261208" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
