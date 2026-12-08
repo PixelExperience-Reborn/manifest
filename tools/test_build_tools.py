@@ -95,6 +95,20 @@ class BuildScriptTest(unittest.TestCase):
         self.assertNotRegex(script, r"(?m)^\s*(unset|export)\s+(USE_RBE|SOONG_NINJA|CUSTOM_NINJA_BIN|BASH_ENV)\b")
         self.assertNotRegex(script, r"(?m)^\s*(USE_RBE|SOONG_NINJA|CUSTOM_NINJA_BIN|BASH_ENV)=")
 
+    def test_google_apps_are_extracted_before_lunch(self):
+        # The product configuration installs the Google apps (and their
+        # framework defaults) only once they are all there; a failed
+        # extraction stops the build (set -o pipefail) instead of leaving the
+        # AOSP apps in place without a word.
+        script = SCRIPT.read_text()
+        self.assertIn("set -euo pipefail", script)
+        step = script.index("python3 vendor/aosp/googleapps/extract_google_apps.py "
+                            "--cache \"$TREE/.cache/googleapps\" 2>&1")
+        self.assertIn('| tee "$LOGS/googleapps.log"', script[step:step + 200])
+        self.assertLess(script.index("repo forall -j\"$jobs\" -c \"bash '$SCRIPT_DIR/restore_worktree.sh'\""), step)
+        self.assertLess(step, script.index("source build/envsetup.sh"))
+        self.assertLess(step, script.index('lunch "$target"'))
+
     def test_script_is_valid_bash(self):
         p = subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)

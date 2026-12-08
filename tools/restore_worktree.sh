@@ -11,7 +11,8 @@
 # Changes to tracked files are kept: the build server patches build/soong
 # itself (ui/build/config.go runs its ninja, CUSTOM_NINJA_BIN, which is its
 # build scheduler) and stops builds that go around it. Untracked files (the
-# proprietary files and Gboard reproduced from the official OTAs) are kept.
+# proprietary files, Gboard and the Google apps reproduced from the official
+# OTAs) are kept.
 set -euo pipefail
 
 name="${REPO_PATH:-$PWD}"

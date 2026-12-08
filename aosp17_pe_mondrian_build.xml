@@ -134,8 +134,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="f2ae36e90913707425d9d1961c783cf418ce7001"
-           upstream="refs/heads/bringup/a17-mondrian-gesture-nav-20261202" />
+           revision="688105821030ab1cad9b0e5225e7a981964278e5"
+           upstream="refs/heads/bringup/a17-mondrian-google-apps-20261208" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,

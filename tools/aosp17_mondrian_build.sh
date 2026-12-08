@@ -114,6 +114,16 @@ if [[ -f vendor/aosp/gboard/extract_gboard.py ]]; then
     python3 vendor/aosp/gboard/extract_gboard.py --cache "$TREE/.cache/gboard" 2>&1 \
         | tee "$LOGS/gboard.log"
 fi
+# Google apps of the GApps edition (Phone, Messages, Contacts, Calendar,
+# Clock, Photos, Chrome and the Google WebView, in place of the AOSP apps):
+# reproduced from the same official Pixel OTA, pinned in
+# vendor/aosp/googleapps/google-apps-source.json (only the blocks of the
+# apps are downloaded, about 400 MB), hash-checked and cached. Before lunch:
+# the product configuration installs them only when they are all there.
+if [[ -f vendor/aosp/googleapps/extract_google_apps.py ]]; then
+    python3 vendor/aosp/googleapps/extract_google_apps.py --cache "$TREE/.cache/googleapps" 2>&1 \
+        | tee "$LOGS/googleapps.log"
+fi
 if [[ -d vendor/gapps ]] && git -C vendor/gapps lfs ls-files | grep -q ' - '; then
     echo "::error::vendor/gapps still has Git LFS pointers instead of files; run git lfs pull there"
     exit 1
