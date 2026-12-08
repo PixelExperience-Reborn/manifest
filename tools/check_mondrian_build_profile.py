@@ -46,6 +46,9 @@ ADDED = {
     "vendor/qcom/opensource/power": "vendor_qcom_opensource_power",
     # Qualcomm vibrator HAL (AIDL vibrator 2) of the mondrian review branch.
     "vendor/qcom/opensource/vibrator": "vendor_qcom_opensource_vibrator",
+    # Qualcomm thermal HAL (AIDL thermal 3, CLO QSSI17) with the mondrian
+    # skin sensor; the stock HIDL 2.0 service fails on this board.
+    "hardware/qcom-caf/thermal": "hardware_qcom-caf_thermal",
 }
 # The prebuilt kernel release lives on the default branch of its repository.
 KERNEL_RELEASE = ("device/xiaomi/mondrian-kernel", "android_device_xiaomi_mondrian-kernel")

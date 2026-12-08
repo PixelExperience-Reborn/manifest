@@ -67,6 +67,15 @@ class SummarizeBuildErrorsTest(unittest.TestCase):
         self.assertIn("| last words", out)
 
 
+class BuildProfileTest(unittest.TestCase):
+    def test_build_profile_passes_the_check_of_the_build_workflow(self):
+        # The workflow runs this check before syncing; a project the build
+        # profile adds without a review entry fails the build at once.
+        p = subprocess.run([sys.executable, "-I", str(TOOLS / "check_mondrian_build_profile.py")],
+                           capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+
 class BuildScriptTest(unittest.TestCase):
     def test_keep_going_is_the_default_for_building_stages(self):
         script = SCRIPT.read_text()
