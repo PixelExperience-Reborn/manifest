@@ -230,10 +230,11 @@
        on the qcom-hv-haptics EV_FF device of the stock kernel. -->
   <project path="vendor/qcom/opensource/vibrator" name="vendor_qcom_opensource_vibrator" remote="reborn-mondrian" revision="0e932e4453f390d2e03d0ac58d770324f5accaea" upstream="refs/heads/port/a17-mondrian-vibrator-primitives-20261202" groups="pdk" />
   <!-- Launcher3 of AOSP 17: the hotseat search bar width on phone grids, the
-       settings of the home screen search bar, and the Pixel layout of the
-       themed search bar and of the all apps search box. -->
+       settings of the home screen search bar, the Pixel style search bar of
+       the home screen in the colors of the wallpaper, the Pixel layout of the
+       all apps search box, and Circle to Search from the navigation handle. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="c9c751a361ec1b6cd22bf58f06851a133c544440" upstream="refs/heads/bringup/a17-mondrian-circle-to-search-20261208" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="5e28353a378912bec359b2d93e1a02cb9da4f267" upstream="refs/heads/bringup/a17-mondrian-qsb-pixel-style-20261208" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="4979699efc0976e057136626ee464b4bab09732b" upstream="refs/heads/bringup/a17-mondrian-circle-to-search-20261208" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
