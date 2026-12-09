@@ -243,7 +243,7 @@
   <remove-project name="platform/packages/apps/Launcher3" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="6fb3cc7538de8f3991fa05d73fa27b0256cae4be" upstream="refs/heads/bringup/a17-mondrian-depth-clock-20261209" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="9cc144592d6462069cd098d317ab98caeae513af" upstream="refs/heads/bringup/a17-mondrian-power-menu-20261208" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="4e765825bab8387721f143a1a653e13debe27987" upstream="refs/heads/bringup/a17-mondrian-nfc-icon-20261209" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
