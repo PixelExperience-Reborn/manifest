@@ -239,9 +239,10 @@
        settings of the home screen search bar, the Pixel style search bar of
        the home screen in the colors of the wallpaper, the Pixel layout of the
        all apps search box, Circle to Search from the navigation handle, and
-       the live clock "Depth" pinned at the top of the home screen. -->
+       the live clock "Depth" pinned at the top of the home screen, with a
+       setting to turn it off. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="6fb3cc7538de8f3991fa05d73fa27b0256cae4be" upstream="refs/heads/bringup/a17-mondrian-depth-clock-20261209" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="e1e80d7a5b3fb01b69dac5584631ad95dd3945e4" upstream="refs/heads/bringup/a17-mondrian-depth-clock-20261209" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="4e765825bab8387721f143a1a653e13debe27987" upstream="refs/heads/bringup/a17-mondrian-nfc-icon-20261209" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
