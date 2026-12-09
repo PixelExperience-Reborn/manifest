@@ -71,14 +71,14 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="3daec224c464e85911d2990935e6a73a4101e8c9"
-           upstream="refs/heads/bringup/a17-mondrian-fod-ring-20261209"
+           revision="91030f5f1ec9ebc1be0831102711323b4c82fd59"
+           upstream="refs/heads/bringup/a17-mondrian-keyguard-20261209"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="68d3f7f537db83ec904dd5b86d80791ac982220a"
-           upstream="refs/heads/bringup/a17-mondrian-fod-ring-20261209"
+           revision="0548fd7449426a6b9c6feae5f9644b9c788f12e9"
+           upstream="refs/heads/bringup/a17-mondrian-keyguard-20261209"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -244,7 +244,7 @@
   <remove-project name="platform/packages/apps/Launcher3" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="e1e80d7a5b3fb01b69dac5584631ad95dd3945e4" upstream="refs/heads/bringup/a17-mondrian-depth-clock-20261209" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="e99a4fea51e3c298509ed204473d404108d208ea" upstream="refs/heads/bringup/a17-mondrian-keyguard-20261209" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="8226b3976dab134e01e5957e3051c6c6dad98b8c" upstream="refs/heads/bringup/a17-mondrian-keyguard-20261209" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
