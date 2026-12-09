@@ -134,8 +134,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="3efcb3fc6db12cdc4efa9e76a9256ad9cddbef00"
-           upstream="refs/heads/bringup/a17-mondrian-dexpreopt-speed-20261209" />
+           revision="6fab18ae6c2fa6c1d4b5dd4d2cdc82eddac71ddb"
+           upstream="refs/heads/bringup/a17-mondrian-default-apps-20261209" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
@@ -191,7 +191,7 @@
   <remove-project name="platform/packages/apps/Settings" />
   <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="2efd622a7054c41f61083cc60df7b636f4999b11" upstream="refs/heads/bringup/a17-mondrian-udfps-enroll-20261209" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
-  <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bff6a4cff62edef892cab534c22059feed5dd6cd" upstream="refs/heads/bringup/a17-mondrian-files-single-task-20261202" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="6e3f1d95740724f39d76daea9f0ed8df75cf7b81" upstream="refs/heads/bringup/a17-mondrian-files-photos-20261209" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
   <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="555675f21f0e9ca1a32ad6171503e079a1f828e3" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telecomm" />
