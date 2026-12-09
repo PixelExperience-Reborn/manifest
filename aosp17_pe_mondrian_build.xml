@@ -243,7 +243,7 @@
        setting to turn it off, and voice search and Lens of the Google app
        opened the way they stay open. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="14826eb85aff15c3ed349e2781ebede6255ce306" upstream="refs/heads/bringup/a17-mondrian-qsb-voice-lens-20261209" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="6169691993463970be017df2832cebfc888bc005" upstream="refs/heads/bringup/a17-mondrian-qsb-voice-lens-20261209" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="940cefa726b73f76d1fb05c99c6eafe7a7d9ca34" upstream="refs/heads/bringup/a17-mondrian-keyguard-20261209" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
