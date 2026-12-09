@@ -134,7 +134,7 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="fab78cd0a369518a4d9334d678a789f71c733bef"
+           revision="1f6979cfca066c995b265ad83b63464c02a0ac3e"
            upstream="refs/heads/bringup/a17-mondrian-setup-welcome-20261209" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
