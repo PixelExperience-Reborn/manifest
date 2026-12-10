@@ -254,5 +254,5 @@
   <remove-project name="platform/packages/modules/Uwb" />
   <project path="packages/modules/Uwb" name="packages_modules_Uwb" remote="reborn-mondrian" revision="4cc833efd1929f99c7ba65952dd66dc5a20d5cd2" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/system/fs/fs_mgr" />
-  <project path="system/fs/fs_mgr" name="system_fs_fs_mgr" remote="reborn-mondrian" revision="7acd74067e0c2fb9520a37d03e3eed5d7c4bd9c6" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
+  <project path="system/fs/fs_mgr" name="system_fs_fs_mgr" remote="reborn-mondrian" revision="6ca0ebc09b61c9010c553472474041361707d5a0" upstream="refs/heads/bringup/a17-mondrian-legacy-vab-20261210" groups="pdk" />
 </manifest>
