@@ -143,6 +143,26 @@ class BuildScriptTest(unittest.TestCase):
         self.assertLess(export, script.index("source build/envsetup.sh"))
         self.assertIn('"Release=$(get_build_var CUSTOM_RELEASE_VERSION)"', script)
 
+    def test_every_build_has_its_own_build_number(self):
+        # The build number is in the build fingerprint: with Soong's default
+        # (eng.<user>) every build of the server had the same one, and a build
+        # flashed over the previous one kept the parsed manifests of its old
+        # system apps (a Settings tile labelled with another string).
+        script = SCRIPT.read_text()
+        line = 'export BUILD_NUMBER="${BUILD_NUMBER:-$(date -u +%Y%m%d.%H%M%S)}"'
+        self.assertLess(script.index(line), script.index("source build/envsetup.sh"))
+        self.assertIn('"Build number=$BUILD_NUMBER"', script)
+
+        def run(env):
+            return subprocess.run(["bash", "-c", f"set -eu\n{line}\necho \"$BUILD_NUMBER\""],
+                                  capture_output=True, text=True, env=env)
+
+        p = run({"PATH": "/usr/bin:/bin"})
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertRegex(p.stdout, r"^\d{8}\.\d{6}\n$")
+        p = run({"PATH": "/usr/bin:/bin", "BUILD_NUMBER": "12345678"})
+        self.assertEqual(p.stdout, "12345678\n")
+
     def test_script_is_valid_bash(self):
         p = subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)

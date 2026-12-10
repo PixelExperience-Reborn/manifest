@@ -160,6 +160,15 @@ if [[ -n "${CUSTOM_NINJA_BIN:-}" ]] && ! grep -q 'CUSTOM_NINJA_BIN' build/soong/
 fi
 # Builds of the organization's build server are the official ones.
 export CUSTOM_BUILD_TYPE=OFFICIAL
+# The build number, the part of the build fingerprint that tells one build from
+# the next. Soong's default is eng.<user>, the same for every build of the
+# server, so a build flashed over the previous one had the same fingerprint:
+# Android did not take it as an update and kept the package manager's parsed
+# manifests of the old system apps (/data/system/package_cache), whose resource
+# IDs no longer match the new APKs (wrong labels, permissions and components of
+# the old build). A UTC time stamp, once per build; the caller's BUILD_NUMBER
+# is kept.
+export BUILD_NUMBER="${BUILD_NUMBER:-$(date -u +%Y%m%d.%H%M%S)}"
 # The release of this build: Settings shows it, as v1.0, next to the build type
 # on the Android version screen. Without one, the default of vendor/aosp.
 if [[ -n "$PE_RELEASE" ]]; then
@@ -208,6 +217,7 @@ if ((status == 0)); then
           "CPU 64-bit=$(get_build_var TARGET_ARCH_VARIANT) / $(get_build_var TARGET_CPU_VARIANT) (runtime $(get_build_var TARGET_CPU_VARIANT_RUNTIME))"
           "CPU 32-bit=$(get_build_var TARGET_2ND_ARCH_VARIANT) / $(get_build_var TARGET_2ND_CPU_VARIANT) (runtime $(get_build_var TARGET_2ND_CPU_VARIANT_RUNTIME))"
           "Build ID=$(get_build_var BUILD_ID)"
+          "Build number=$BUILD_NUMBER"
           "Build type=$(get_build_var TARGET_BUILD_VARIANT)"
           "Stage=$STAGE")
     # Leave out what the product does not define (pe_banner skips empty values).
