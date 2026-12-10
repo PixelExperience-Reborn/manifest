@@ -20,6 +20,10 @@ STAGE="${STAGE:-graph}"
 RELEASE="${RELEASE:-cp2a}"
 VARIANT="${VARIANT:-userdebug}"
 DO_SYNC="${DO_SYNC:-true}"
+# PE_RELEASE: the release of PixelExperience Reborn this build is, as 1.0, 1.1
+# or 1.0.1 (the version input of the build). Empty: the release vendor/aosp
+# sets by default (CUSTOM_RELEASE_VERSION in config/branding.mk).
+PE_RELEASE="${PE_RELEASE:-}"
 # KEEP_GOING=true: ninja goes on after a failed action (soong_ui -k), so one
 # job shows every compile error and the finished work stays in out/ for the
 # next job. Analysis errors (Soong, Kati) still stop the build at once.
@@ -41,6 +45,8 @@ summary() { echo "$*" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
 case "$STAGE" in graph|vendor|full|bacon|recovery|verify) ;; *) echo "::error::unknown STAGE $STAGE"; exit 2;; esac
 case "$VARIANT" in user|userdebug|eng) ;; *) echo "::error::unknown VARIANT $VARIANT"; exit 2;; esac
 [[ "$RELEASE" =~ ^[a-z0-9_]+$ ]] || { echo "::error::invalid RELEASE $RELEASE"; exit 2; }
+[[ -z "$PE_RELEASE" || "$PE_RELEASE" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] \
+    || { echo "::error::invalid version '$PE_RELEASE': a release as 1.0, 1.1 or 1.0.1"; exit 2; }
 
 # Host prerequisites (AOSP "Establishing a build environment" package set).
 missing=()
@@ -154,6 +160,13 @@ if [[ -n "${CUSTOM_NINJA_BIN:-}" ]] && ! grep -q 'CUSTOM_NINJA_BIN' build/soong/
 fi
 # Builds of the organization's build server are the official ones.
 export CUSTOM_BUILD_TYPE=OFFICIAL
+# The release of this build: Settings shows it, as v1.0, next to the build type
+# on the Android version screen. Without one, the default of vendor/aosp.
+if [[ -n "$PE_RELEASE" ]]; then
+    export CUSTOM_RELEASE_VERSION="$PE_RELEASE"
+else
+    unset CUSTOM_RELEASE_VERSION
+fi
 
 set +u
 # shellcheck disable=SC1091
@@ -186,6 +199,7 @@ if ((status == 0)); then
     pe_version="$(get_build_var CUSTOM_VERSION)"
     info=("Device=$(get_build_var TARGET_DEVICE) (POCO F5 Pro / Redmi K60)"
           "Version=$pe_version"
+          "Release=$(get_build_var CUSTOM_RELEASE_VERSION)"
           "Edition=$(edition "$(get_build_var CUSTOM_GAPPS)")"
           "Android=$(get_build_var PLATFORM_VERSION) (${TARGET_RELEASE:-$RELEASE})"
           "Android security patch=$(get_build_var PLATFORM_SECURITY_PATCH)"

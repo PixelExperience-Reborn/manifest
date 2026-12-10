@@ -118,6 +118,31 @@ class BuildScriptTest(unittest.TestCase):
         self.assertLess(step, script.index("source build/envsetup.sh"))
         self.assertLess(step, script.index('lunch "$target"'))
 
+    def test_release_version_is_checked_and_passed_to_the_build(self):
+        # The version input of the build becomes CUSTOM_RELEASE_VERSION of
+        # vendor/aosp, which Settings shows as v1.0; empty keeps its default.
+        script = SCRIPT.read_text()
+        start = script.index('[[ -z "$PE_RELEASE" ||')
+        check = script[start:script.index("exit 2; }", start) + len("exit 2; }")]
+        self.assertLess(start, script.index("# Host prerequisites"))
+
+        def run(value):
+            return subprocess.run(["bash", "-c", f'set -eu; PE_RELEASE="$1"\n{check}\necho ok',
+                                   "bash", value], capture_output=True, text=True)
+
+        for value in ("", "1.0", "1.1", "1.5", "1.0.1", "10.15"):
+            p = run(value)
+            self.assertEqual((p.returncode, p.stdout), (0, "ok\n"), repr(value))
+        for value in ("1", "1.0 beta", "v1.0", "1.0-rc1", "1,0", "1.0.1.2", "1.0\n", "$(id)"):
+            p = run(value)
+            self.assertEqual(p.returncode, 2, repr(value))
+            self.assertIn("::error::invalid version", p.stdout)
+
+        export = script.index('    export CUSTOM_RELEASE_VERSION="$PE_RELEASE"\nelse\n'
+                              '    unset CUSTOM_RELEASE_VERSION\nfi\n')
+        self.assertLess(export, script.index("source build/envsetup.sh"))
+        self.assertIn('"Release=$(get_build_var CUSTOM_RELEASE_VERSION)"', script)
+
     def test_script_is_valid_bash(self):
         p = subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)
