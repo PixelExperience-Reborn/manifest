@@ -240,10 +240,11 @@
        the home screen in the colors of the wallpaper, the Pixel layout of the
        all apps search box, Circle to Search from the navigation handle, and
        the live clock "Depth" pinned at the top of the home screen, with a
-       setting to turn it off, and voice search and Lens of the Google app
-       opened the way they stay open. -->
+       setting to turn it off, voice search and Lens of the Google app
+       opened the way they stay open, and 24dp between the dock icons and the
+       tray of the search bar. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="6169691993463970be017df2832cebfc888bc005" upstream="refs/heads/bringup/a17-mondrian-qsb-voice-lens-20261209" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="de467e2ffd92eb74df0a23321491663043a983ed" upstream="refs/heads/bringup/a17-mondrian-hotseat-gap-20261210" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="44ad58fb7b0705dea75b673478106cb1a4f092e4" upstream="refs/heads/bringup/a17-mondrian-power-menu-20261209" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
