@@ -134,7 +134,7 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="a59fd9cee1253ec1b2b947c78f6ab5738be67740"
+           revision="7618de769516746a93456f256ace68a9c0dae9ce"
            upstream="refs/heads/bringup/a17-mondrian-release-version-20261210" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
@@ -189,7 +189,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="775fdc639e430659b2b7a5548d3260d2d97d54c1" upstream="refs/heads/bringup/a17-mondrian-display-color-20261210" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="8fef617bdbd3837642787c89bc2dadd9a1b6939f" upstream="refs/heads/bringup/a17-mondrian-display-color-20261210" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="6e3f1d95740724f39d76daea9f0ed8df75cf7b81" upstream="refs/heads/bringup/a17-mondrian-files-photos-20261209" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
