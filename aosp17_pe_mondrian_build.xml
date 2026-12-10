@@ -71,8 +71,8 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="91030f5f1ec9ebc1be0831102711323b4c82fd59"
-           upstream="refs/heads/bringup/a17-mondrian-keyguard-20261209"
+           revision="749e5656d0756445e49fcbd4330f9d8e07502666"
+           upstream="refs/heads/bringup/a17-mondrian-android-version-20261210"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
@@ -189,7 +189,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="2efd622a7054c41f61083cc60df7b636f4999b11" upstream="refs/heads/bringup/a17-mondrian-udfps-enroll-20261209" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="a96946c97e3651aa5ac41724e9481149888abc79" upstream="refs/heads/bringup/a17-mondrian-android-version-20261210" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="6e3f1d95740724f39d76daea9f0ed8df75cf7b81" upstream="refs/heads/bringup/a17-mondrian-files-photos-20261209" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
