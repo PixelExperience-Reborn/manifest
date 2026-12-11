@@ -71,14 +71,14 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="103ae84cf740cb2b6f76d1bf7f128345f59471b3"
-           upstream="refs/heads/bringup/a17-mondrian-display-color-20261210"
+           revision="04f56d79e65f876548d1c9ce49220028dfe2f7d5"
+           upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="76d87dc5247ed5f7cd1e20b7f0eef47a07171de8"
-           upstream="refs/heads/bringup/a17-mondrian-display-color-20261210"
+           revision="3323b0a831241a68033b983eae8927a8076a71aa"
+           upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -189,7 +189,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="b9c74615cbfb0ee6eb77217a0e3eacb600bd2a6a" upstream="refs/heads/bringup/a17-mondrian-display-color-20261210" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="bdb318a325b6d546146b20d91f1da7d4d00e151c" upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="6e3f1d95740724f39d76daea9f0ed8df75cf7b81" upstream="refs/heads/bringup/a17-mondrian-files-photos-20261209" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
@@ -248,7 +248,7 @@
        opened the way they stay open, and 24dp between the dock icons and the
        tray of the search bar. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="de467e2ffd92eb74df0a23321491663043a983ed" upstream="refs/heads/bringup/a17-mondrian-hotseat-gap-20261210" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="d3583c430a4159711c5514e7d2abd9f160e552a3" upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="6664c621feb5b34ab6145b602fe05fe9825090e1" upstream="refs/heads/bringup/a17-mondrian-display-color-20261210" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
