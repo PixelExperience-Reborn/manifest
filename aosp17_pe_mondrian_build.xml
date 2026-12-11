@@ -197,7 +197,11 @@
   <remove-project name="platform/packages/services/Telecomm" />
   <project path="packages/services/Telecomm" name="packages_services_Telecomm" remote="reborn-mondrian" revision="851d7a104a2f163ffea3ca2c6ccfa22223368323" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/external/wpa_supplicant_8" />
-  <project path="external/wpa_supplicant_8" name="external_wpa_supplicant_8" remote="reborn-mondrian" revision="59f178cb654771ce4026370d6f9af93c5f1ad2e3" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
+  <!-- wpa_supplicant_8: on top of the security bulletin, a WPA2-Personal
+       connection through the driver SME (QCA) goes without the RSNXE to an
+       AP that does not advertise it; such APs dropped the 4-way handshake
+       after msg 2/4 (reason 23). -->
+  <project path="external/wpa_supplicant_8" name="external_wpa_supplicant_8" remote="reborn-mondrian" revision="f7ec5cc28b61f5f03c897019535fc0b054192b45" upstream="refs/heads/bringup/a17-mondrian-wifi-wpa2-rsnxe-20261211" groups="pdk" />
   <remove-project name="platform/external/gptfdisk" />
   <project path="external/gptfdisk" name="external_gptfdisk" remote="reborn-mondrian" revision="3129a343e84115415d8647dbed2aecf82fca0c05" upstream="refs/heads/port/a17-gptfdisk-recovery-20261126" groups="pdk" />
   <remove-project name="platform/external/mksh" />
