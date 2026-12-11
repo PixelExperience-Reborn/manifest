@@ -71,13 +71,13 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="0c317c49015b716c8e765ac684f21d1a10415a83"
+           revision="103ae84cf740cb2b6f76d1bf7f128345f59471b3"
            upstream="refs/heads/bringup/a17-mondrian-display-color-20261210"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="9733f9ad9ff1e3656ed43f3271402fe5eb8fec91"
+           revision="76d87dc5247ed5f7cd1e20b7f0eef47a07171de8"
            upstream="refs/heads/bringup/a17-mondrian-display-color-20261210"
            groups="device,mondrian" />
 
@@ -246,7 +246,7 @@
   <remove-project name="platform/packages/apps/Launcher3" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="de467e2ffd92eb74df0a23321491663043a983ed" upstream="refs/heads/bringup/a17-mondrian-hotseat-gap-20261210" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="a86b74be1625434fd7f9d285e8e7aa17cdae6d14" upstream="refs/heads/bringup/a17-mondrian-display-color-20261210" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="6b94c1fbd397242dfa19684b8e45a49cd4002008" upstream="refs/heads/bringup/a17-mondrian-display-color-20261210" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
