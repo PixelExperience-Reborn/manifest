@@ -93,6 +93,16 @@ if [[ "$DO_SYNC" == "true" ]]; then
     command -v git-lfs >/dev/null 2>&1 && lfs=(--git-lfs)
     repo init -u "$MANIFEST_URL" -b "$MANIFEST_BRANCH" -m "$MANIFEST_FILE" \
         --depth=1 --no-clone-bundle "${lfs[@]}" 2>&1 | tee "$LOGS/repo-init.log"
+    # build/soong of the manifest runs the server's ninja itself (NinjaBin()
+    # reads CUSTOM_NINJA_BIN). The server's own patch of the same function in a
+    # checkout is a local change of ui/build/config.go that would stop the
+    # checkout of another build/soong commit: give that one file back to its
+    # commit, which does the same; the check before lunch still holds.
+    if git -C build/soong rev-parse --git-dir >/dev/null 2>&1 \
+            && ! git -C build/soong diff --quiet -- ui/build/config.go; then
+        echo "build/soong: the server's patch of ui/build/config.go is given back to its commit"
+        git -C build/soong checkout -q -- ui/build/config.go
+    fi
     # The tree belongs to CI only: discard local edits so every build matches the manifest.
     repo sync -c -j"$jobs" --no-tags --no-clone-bundle --optimized-fetch --retry-fetches=3 \
         --force-sync --force-remove-dirty 2>&1 | tee "$LOGS/repo-sync.log"
@@ -151,11 +161,13 @@ for var in USE_RBE SOONG_NINJA CUSTOM_NINJA_BIN BASH_ENV; do
     echo "server environment: $var=${!var-<unset>}"
 done
 # The server runs every build through its own ninja (CUSTOM_NINJA_BIN, its
-# build scheduler) and stops a build that goes around it. It patches
-# build/soong/ui/build/config.go for that; without the patch Soong runs the
-# prebuilt ninja and the server stops the build half-way. Stop here instead.
+# build scheduler) and stops a build that goes around it. NinjaBin() of our
+# build/soong (build_soong c34e360) returns CUSTOM_NINJA_BIN; the server used
+# to patch that function in each checkout, which a new checkout lacked. A
+# build/soong without it would run the prebuilt ninja and the server would
+# stop the build half-way. Stop here instead.
 if [[ -n "${CUSTOM_NINJA_BIN:-}" ]] && ! grep -q 'CUSTOM_NINJA_BIN' build/soong/ui/build/config.go; then
-    echo "::error::the server sets CUSTOM_NINJA_BIN=$CUSTOM_NINJA_BIN, but build/soong/ui/build/config.go does not use it (the server's own patch of it is missing); the server would stop this build"
+    echo "::error::the server sets CUSTOM_NINJA_BIN=$CUSTOM_NINJA_BIN, but build/soong/ui/build/config.go does not use it (build/soong of the manifest predates build_soong c34e360); the server would stop this build"
     exit 1
 fi
 # Builds of the organization's build server are the official ones.

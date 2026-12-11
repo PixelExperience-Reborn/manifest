@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGES = [
     ("aosp17_reference.xml", {}),
     ("aosp17_pe_bootstrap.xml", {
-        "build/soong": ("build_soong", "6215d41c790a463b7795ce81ac77204c238cbf48"),
+        "build/soong": ("build_soong", "c34e360c6ed24e0f6b594a5b70c38591ccd64b28"),
     }),
     ("aosp17_pe_envsetup.xml", {
         "vendor/aosp": ("vendor_aosp", "38bf62440be54eb86b4f5c6ccc888e467b5a9a53"),

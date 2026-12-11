@@ -9,6 +9,7 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 SCRIPT = TOOLS / "aosp17_mondrian_build.sh"
+ROOT = TOOLS.parent
 SUMMARY = TOOLS / "summarize_build_errors.py"
 
 # The two failed actions of a keep-going build, as soong_ui writes out/error.log.
@@ -320,6 +321,52 @@ class ServerNinjaTest(unittest.TestCase):
         self.assertLess(guard, script.index("source build/envsetup.sh"))
         self.assertNotIn("git reset -q --hard HEAD\n    echo \"restored: $name\"\n",
                          (TOOLS / "restore_worktree.sh").read_text())
+
+    def snippet(self):
+        script = SCRIPT.read_text()
+        start = script.index("    if git -C build/soong rev-parse --git-dir")
+        end = script.index("\n    fi\n", start) + len("\n    fi\n")
+        self.assertLess(end, script.index("repo sync -c"))
+        return script[start:end]
+
+    def test_server_patch_of_config_go_does_not_stop_the_checkout(self):
+        # build/soong of the manifest reads CUSTOM_NINJA_BIN itself; the server's
+        # patch of config.go in a checkout is given back to its commit before
+        # repo sync, and nothing else of the checkout is touched.
+        with tempfile.TemporaryDirectory() as td:
+            soong = Path(td) / "build" / "soong"
+            config = soong / "ui" / "build" / "config.go"
+            config.parent.mkdir(parents=True)
+            committed = "func NinjaBin() string {\n\tif bin, ok := c.environ.Get(\"CUSTOM_NINJA_BIN\")\n"
+            config.write_text(committed)
+            other = soong / "other.go"
+            other.write_text("package other\n")
+            git = lambda *a: subprocess.run(["git", *a], cwd=soong, check=True, capture_output=True)
+            git("init", "-q")
+            git("add", "-A")
+            git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "c")
+            config.write_text("func NinjaBin() string {/* SRA custom ninja begin */\n")
+            other.write_text("package other // local\n")
+            p = subprocess.run(["bash", "-c", "set -euo pipefail\n" + self.snippet()], cwd=td,
+                               capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn("given back to its commit", p.stdout)
+            self.assertEqual(config.read_text(), committed)
+            self.assertEqual(other.read_text(), "package other // local\n")
+            # A clean checkout, or none at all, is left alone.
+            p = subprocess.run(["bash", "-c", "set -euo pipefail\n" + self.snippet()], cwd=td,
+                               capture_output=True, text=True)
+            self.assertEqual((p.returncode, p.stdout), (0, ""), p.stderr)
+        with tempfile.TemporaryDirectory() as td:
+            p = subprocess.run(["bash", "-c", "set -euo pipefail\n" + self.snippet()], cwd=td,
+                               capture_output=True, text=True)
+            self.assertEqual((p.returncode, p.stdout), (0, ""), p.stderr)
+
+    def test_build_soong_of_the_manifest_runs_the_server_ninja(self):
+        # The pin of build/soong is the commit whose NinjaBin() reads CUSTOM_NINJA_BIN.
+        bootstrap = (ROOT / "aosp17_pe_bootstrap.xml").read_text()
+        self.assertIn('path="build/soong" name="build_soong" remote="reborn" '
+                      'revision="c34e360c6ed24e0f6b594a5b70c38591ccd64b28"', bootstrap)
 
 
 if __name__ == "__main__":

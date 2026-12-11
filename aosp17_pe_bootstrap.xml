@@ -18,7 +18,7 @@
   <project path="build/pesto" name="platform/build/pesto" groups="pdk" />
   <project path="build/release" name="platform/build/release" groups="pdk,tradefed,sysui-studio" />
   <!-- Isolated PixelExperience Soong port; immutable commit, never PE/fourteen. -->
-  <project path="build/soong" name="build_soong" remote="reborn" revision="6215d41c790a463b7795ce81ac77204c238cbf48" upstream="refs/heads/port/a17-soong-dumpvars-20261103" groups="pdk,tradefed,sysui-studio">
+  <project path="build/soong" name="build_soong" remote="reborn" revision="c34e360c6ed24e0f6b594a5b70c38591ccd64b28" upstream="refs/heads/port/a17-soong-dumpvars-20261103" groups="pdk,tradefed,sysui-studio">
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
