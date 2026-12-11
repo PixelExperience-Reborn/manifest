@@ -250,7 +250,7 @@
   <remove-project name="platform/packages/apps/Launcher3" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="d26cb518ca351a5bdb1653e28b141c6c00a72b3c" upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="e7fc35ea24a5ab4c8c8fd90979ede89df721c1ca" upstream="refs/heads/bringup/a17-mondrian-double-tap-lockscreen-20261211" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="b2e079080fc7c0acfccad43ea86d07cf31e6746a" upstream="refs/heads/bringup/a17-mondrian-flashlight-shortcut-20261211" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
