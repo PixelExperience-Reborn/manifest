@@ -65,10 +65,10 @@ The **25 sequential approved AOSP17 profiles have not changed**. The source-only
 
 - Repository: `PixelExperience-Reborn/build_soong`.
 - Remote: `https://github.com/PixelExperience-Reborn/build_soong`.
-- Source revision: **`6215d41c790a463b7795ce81ac77204c238cbf48`**, with `upstream=refs/heads/port/a17-soong-dumpvars-20261103` for repo fetch.
+- Source revision: **`c34e360c6ed24e0f6b594a5b70c38591ccd64b28`**, with `upstream=refs/heads/port/a17-soong-dumpvars-20261103` for repo fetch.
 - Original AOSP `build/soong` `linkfile` entries for `root.bp` and `bootstrap.bash` have been retained.
 - The PE profile deliberately omits the AOSP superproject acceleration metadata because a custom project revision replaces one upstream project.
-- Changes staged in Soong: PE banner variable display, `installclean` removal of `*.zip.sha256sum`, and a regression test. No Linux Soong build/Go test result is claimed.
+- Changes staged in Soong: PE banner variable display, `installclean` removal of `*.zip.sha256sum`, and a regression test; `NinjaBin()` runs the ninja a build server names in `CUSTOM_NINJA_BIN` (ServerHive: `/opt/ninja`), tested by `go test ./ui/build` against the AOSP 17 Go dependencies.
 
 ## P0 source provenance
 

@@ -468,7 +468,7 @@ jobs:
           else:
               soong = indexed["build/soong"]
               assert soong.get("name") == "build_soong"
-              assert soong.get("revision") == "6215d41c790a463b7795ce81ac77204c238cbf48"
+              assert soong.get("revision") == "c34e360c6ed24e0f6b594a5b70c38591ccd64b28"
               if profile in ("aosp17_pe_envsetup.xml", "aosp17_pe_p0_native.xml", "aosp17_pe_p0_core.xml", "aosp17_pe_p0_frameworks.xml", "aosp17_pe_p0_recovery.xml", "aosp17_pe_p0_av.xml", "aosp17_pe_p0_base.xml", "aosp17_pe_p0_hardware.xml", "aosp17_pe_p0_bluetooth.xml", "aosp17_pe_p0_connectivity.xml", "aosp17_pe_p0_permission.xml", "aosp17_pe_p0_wifi.xml", "aosp17_pe_p0_adb.xml", "aosp17_pe_p0_security.xml", "aosp17_pe_p0_sepolicy.xml", "aosp17_pe_p0_update_engine.xml", "aosp17_pe_p1_vold.xml", "aosp17_pe_p1_telephony.xml", "aosp17_pe_p1_timezonepicker.xml", "aosp17_pe_p2_tinycompress.xml", "aosp17_pe_p2_qcom_wlan.xml", "aosp17_pe_p2_ril.xml", "aosp17_pe_p2_kernel_configs.xml", "default.xml"):
                   vendor = indexed["vendor/aosp"]
                   assert vendor.get("name") == "vendor_aosp"
