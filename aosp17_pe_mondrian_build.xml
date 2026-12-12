@@ -71,8 +71,8 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="cd90d8db73fc9ef82ccaa87b270345f730aee28a"
-           upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211"
+           revision="3baae5eaa19fe80b05a92e832343cdb7805ed4af"
+           upstream="refs/heads/bringup/a17-mondrian-dolby-eq-mean-20261212"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
@@ -173,7 +173,7 @@
   <remove-project name="bionic" />
   <project path="bionic" name="bionic" remote="reborn-mondrian" revision="6675ddd1661f5204ab56fca57a27f1f70222f3f9" upstream="refs/heads/bringup/a17-mondrian-spawn-cloexec-asb-20261202" groups="pdk" />
   <remove-project name="frameworks_av" />
-  <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="47bbd6b2c2f33d6680128b97bbf8df60157e71a0" upstream="refs/heads/bringup/a17-mondrian-dolby-c2-abi-20261211" groups="pdk,sysui-studio" />
+  <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="9946827282107b963e12f4553313790afa06cb77" upstream="refs/heads/bringup/a17-mondrian-dolby-suspend-20261212" groups="pdk,sysui-studio" />
   <remove-project name="frameworks_native" />
   <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="ea4275bc3b7e0887b5aea1b2e7d8729999bec53b" upstream="refs/heads/bringup/a17-mondrian-sf-backpressure-20261203" groups="pdk,sysui-studio" />
   <remove-project name="hardware_interfaces" />
