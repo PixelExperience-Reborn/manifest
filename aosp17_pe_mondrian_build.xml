@@ -71,13 +71,13 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="3baae5eaa19fe80b05a92e832343cdb7805ed4af"
+           revision="a2388167df633837d51abd7b1290aa63a3bbc9af"
            upstream="refs/heads/bringup/a17-mondrian-dolby-eq-mean-20261212"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="6b50405fd91f4e6b72506ec84c93c62c655b9dba"
+           revision="c36bcf3f02a22c9794ed67861bf1b7b19578ec2d"
            upstream="refs/heads/bringup/a17-mondrian-bt-dolby-20261213"
            groups="device,mondrian" />
 
@@ -87,13 +87,13 @@
   <project path="vendor/xiaomi/sm8450-common"
            name="proprietary_vendor_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="012aafd7e626d2db343a32fae971e69711aa96cd"
+           revision="a78aef3a15d1912317ec2fce4ca870c07a317079"
            upstream="refs/heads/bringup/a17-mondrian-bt-dolby-20261213"
            groups="device,mondrian" />
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="980d294527e29a68d2dcf6f9a63afe52c79523f8"
+           revision="c499cfab352a27e6b0b931ebcc67aa1e203cd77b"
            upstream="refs/heads/bringup/a17-mondrian-bt-dolby-20261213"
            groups="device,mondrian" />
 
