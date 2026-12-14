@@ -170,16 +170,14 @@ class BuildScriptTest(unittest.TestCase):
 
 
 class CameraAppPinTest(unittest.TestCase):
-    """Aperture (LineageOS lineage-24.0) comes from the organization fork."""
+    """The camera app is the stock HyperOS MIUI Camera of vendor/xiaomi/mondrian."""
 
-    def test_aperture_is_an_organization_commit_of_a_port_branch(self):
+    def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
         root = ET.parse(TOOLS.parent / "aosp17_pe_mondrian_build.xml").getroot()
-        project = next(e for e in root.iter("project") if e.get("path") == "packages/apps/Aperture")
-        self.assertEqual(project.get("name"), "packages_apps_Aperture")
-        self.assertEqual(project.get("remote"), "reborn-mondrian")
-        self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
-        self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-aperture-lineage-24\.0-")
+        paths = {e.get("path") for e in root.iter("project")}
+        self.assertNotIn("packages/apps/Aperture", paths)
+        self.assertIn("vendor/xiaomi/mondrian", paths)
 
     def test_boot_control_is_an_organization_commit_of_a_port_branch(self):
         import xml.etree.ElementTree as ET
