@@ -30,6 +30,14 @@
 
 ## 4. Патч безопасности
 
+**Обновление 15.12.2026: уровень патча 2026-12-01.**
+
+- Тег **`android-security-17.0.0_r4`** (поставлен 01.12.2026, бюллетень по **декабрь 2026**). Новые исправления r4 относительно r3 есть в `frameworks/base` (6), `frameworks/av` (2), `frameworks/native`, `Nfc` (2), `Wifi`, `MediaProvider`, `services/Telephony`, `CellBroadcastService`, `CrashRecovery`, `packages/modules/Media`, `system/apex`, `system/gsid` (3); в `build` — только номер сборки, в `development` — пример ApiDemos вне сборки.
+- Форки: исправления r4 внесены и проверены на всех ветках форков. Проекты из чистого AOSP: все `extend-project` переведены на r4; `CellBroadcastService`, `CrashRecovery`, `packages/modules/Media` и `system/apex` добавлены (r4 — потомок r1).
+- Кроме того, исправления безопасности `android-17.0.0_r2` (QPR2), которые применимы к r1, перенесены `cherry-pick -x` (с пометкой «Backport note:» там, где код адаптирован) в `frameworks/base`, `av`, `native`, `opt/telephony`, `Settings`, `DocumentsUI`, `Bluetooth`, `Nfc`, `Wifi`, `Permission`, `TelephonyProvider`, `Telecomm`, `services/Telephony`, `wpa_supplicant_8`, `external/avb`, `system/media`. Исправления QPR2 без прослеживаемого коммита закрываются только переходом базы на r2. CVE-2026-58887 к r1 не относится (файла нет).
+- Готовы локально, ждут репозиториев в организации: `system/apex`, `external/conscrypt`, `external/libmpeg2`, `packages/modules/ImsStack`, `packages/modules/IPsec`, `packages/modules/Profiling`, `system/libcppbor`.
+- Ветка: `bringup/a17-asb-2026-12-20261215`. Уровень: `RELEASE_PLATFORM_SECURITY_PATCH = 2026-12-01` для `cp2a`. Уровень vendor — стоковый `2026-02-01`.
+
 **Состояние на 26.11.2026: сделано, уровень патча 2026-09-01.**
 
 - Самый свежий тег безопасности Android 17 в AOSP — **`android-security-17.0.0_r3`** (поставлен 02.11.2026, исправления по бюллетень **сентября 2026**). Тегов с исправлениями за октябрь и ноябрь для Android 17 в AOSP нет (проверено `git ls-remote` 26.11.2026).
@@ -124,7 +132,7 @@
 
 1. Включить Actions в `manifest` и прогнать реальную стадию `graph` на ServerHive с релизом `cp2a`.
 2. ~~Привести продукт к `aosp_mondrian`~~ (сделано); задать компилятор ядра из AOSP 17.
-3. ~~Патч безопасности~~ (**сделано** 26.11.2026, раздел 4): все исправления `android-security-17.0.0_r3`, уровень `2026-09-01`. Каждый следующий месяц — тот же процесс со следующим тегом.
+3. ~~Патч безопасности~~ (**сделано** 26.11.2026, обновлено 15.12.2026, раздел 4): все исправления `android-security-17.0.0_r4` и применимые исправления QPR2, уровень `2026-12-01`. Каждый следующий месяц — тот же процесс со следующим тегом.
 4. Qualcomm-слой mondrian: по одному форку переносить на A17 (неверные правила Soong, `-ndk_platform` → `-ndk`, AIDL), добавлять в профиль и проверять сборкой `m vendorimage`.
 5. Перенос в основные ветки: когда сборка проходит, `seventeen` каждого используемого форка получает A17-содержимое **merge-коммитом без force-push** (история A14 остаётся в `fourteen`); `manifest/seventeen` получает A17-манифест. Ненужные mondrian форки остаются как есть и не входят в манифест.
 6. Функции PE (Settings, TouchGestures, devicesettings, custom-preference, pixel-framework) — переносить на A17 после первой загрузки устройства.

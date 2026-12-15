@@ -11,45 +11,49 @@
        one at a time, each validated by this build. Not a release. -->
   <include name="aosp17_pe_mondrian_source_audit.xml" />
 
-  <!-- Android security bulletin up to September 2026: these AOSP projects
-       take android-security-17.0.0_r3, which contains all of
+  <!-- Android security bulletin up to December 2026: these AOSP projects
+       take android-security-17.0.0_r4, which contains all of
        android-17.0.0_r1 plus the fixes (fast-forward, checked commit by
        commit). Projects where the security tag diverges from r1 need a
-       real merge in a fork and are handled separately. -->
-  <extend-project name="platform/external/aac" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/avb" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/exfatprogs" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/freetype" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/hplip" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/libcupsfilters" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/libhevc" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/libjxl" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/libpng" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/libppd" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/external/tremolo" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/hardware/nxp/nfc" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/hardware/nxp/secure_element" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/hardware/st/nfc" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/apps/Car/Settings" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/apps/Contacts" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/apps/ContactsPicker" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/apps/ManagedProvisioning" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/apps/TV" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/apps/TvSettings" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/modules/IntentResolver" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/modules/NeuralNetworks" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/modules/Profiling" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/modules/Telephony" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/providers/ContactsProvider" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/providers/DownloadProvider" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/providers/MediaProvider" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/services/BuiltInPrintService" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/services/Iwlan" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/packages/services/Mms" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/system/gsid" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/system/libfmq" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="platform/system/libufdt" revision="refs/tags/android-security-17.0.0_r3" />
-  <extend-project name="trusty/lib" revision="refs/tags/android-security-17.0.0_r3" />
+       real merge in a fork and are handled separately; external/avb moves
+       to its fork below for a fix of android-17.0.0_r2. -->
+  <extend-project name="platform/external/aac" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/exfatprogs" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/freetype" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/hplip" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/libcupsfilters" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/libhevc" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/libjxl" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/libpng" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/libppd" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/external/tremolo" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/hardware/nxp/nfc" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/hardware/nxp/secure_element" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/hardware/st/nfc" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/apps/Car/Settings" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/apps/Contacts" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/apps/ContactsPicker" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/apps/ManagedProvisioning" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/apps/TV" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/apps/TvSettings" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/modules/CellBroadcastService" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/modules/CrashRecovery" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/modules/IntentResolver" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/modules/Media" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/modules/NeuralNetworks" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/modules/Profiling" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/modules/Telephony" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/providers/ContactsProvider" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/providers/DownloadProvider" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/providers/MediaProvider" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/services/BuiltInPrintService" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/services/Iwlan" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/packages/services/Mms" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/system/apex" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/system/gsid" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/system/libfmq" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="platform/system/libufdt" revision="refs/tags/android-security-17.0.0_r4" />
+  <extend-project name="trusty/lib" revision="refs/tags/android-security-17.0.0_r4" />
 
   <!-- AOSP projects that aosp17_pe_bootstrap.xml drops but other AOSP
        projects of the tree depend on (platform_testing uses cuttlefish_base;
@@ -134,8 +138,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="c3880a4818f4aff4d1eaef2a4397a543c39dddbd"
-           upstream="refs/heads/bringup/a17-mondrian-suw-corners-20261214" />
+           revision="217b4bc8510f7f3451c59c60c09c89869ad9c34e"
+           upstream="refs/heads/bringup/a17-asb-2026-12-20261215" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
@@ -158,50 +162,55 @@
            revision="547c333c5193570dc9731035f004e8c711be0c09"
            upstream="refs/heads/bringup/a17-mondrian-stock-dt-reconcile-20261125"
            groups="device,mondrian" />
-  <!-- Android security bulletin up to September 2026 in the forks of the
-       organization (android-security-17.0.0_r3; each result equals the true
-       merge of r1 and the tag), and the PE changes the PixelExperience
+  <!-- Android security bulletin up to December 2026 in the forks of the
+       organization (android-security-17.0.0_r4; each result equals the true
+       merge of r1 and the tag). The bringup/a17-asb-2026-12-* branches also
+       carry, as cherry-pick -x commits with a Backport note where adapted,
+       the security fixes of android-17.0.0_r2 (QPR2) that apply to r1:
+       frameworks/base, av, native, opt/telephony, Settings, DocumentsUI,
+       Bluetooth, Nfc, Wifi, Permission, TelephonyProvider, Telecomm,
+       Telephony, wpa_supplicant_8, external/avb and system/media. And the PE changes the PixelExperience
        recovery needs: libsgdisk in gptfdisk, the recovery mkshrc in mksh,
        libsysutils for recovery in system/core. Packages that were plain
        AOSP move to the organization's copies of them (Settings, Telephony,
        Telecomm, TelephonyProvider, Nfc, Uwb, wpa_supplicant_8, fs_mgr). With
        these, vendor/aosp raises the security patch level of cp2a to
-       2026-09-01. -->
-  <extend-project name="platform/external/libopenapv" revision="refs/tags/android-security-17.0.0_r3" />
+       2026-12-01. -->
+  <extend-project name="platform/external/libopenapv" revision="refs/tags/android-security-17.0.0_r4" />
   <remove-project name="art" />
   <project path="art" name="art" remote="reborn-mondrian" revision="a3eee23d8f5a9031e871186782faacd444de9596" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="bionic" />
   <project path="bionic" name="bionic" remote="reborn-mondrian" revision="6675ddd1661f5204ab56fca57a27f1f70222f3f9" upstream="refs/heads/bringup/a17-mondrian-spawn-cloexec-asb-20261202" groups="pdk" />
   <remove-project name="frameworks_av" />
-  <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="9946827282107b963e12f4553313790afa06cb77" upstream="refs/heads/bringup/a17-mondrian-dolby-suspend-20261212" groups="pdk,sysui-studio" />
+  <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="4ca519884658d1f358342c2e1e46b21244654181" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk,sysui-studio" />
   <remove-project name="frameworks_native" />
-  <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="ea4275bc3b7e0887b5aea1b2e7d8729999bec53b" upstream="refs/heads/bringup/a17-mondrian-sf-backpressure-20261203" groups="pdk,sysui-studio" />
+  <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="8e0c28dd782c73e5eed2f8d3c680811f52dbd3fb" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk,sysui-studio" />
   <remove-project name="hardware_interfaces" />
   <project path="hardware/interfaces" name="hardware_interfaces" remote="reborn-mondrian" revision="1a7a10958f2c6d7a3f22d260ba4769d339a531b5" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
   <remove-project name="packages_modules_adb" />
   <project path="packages/modules/adb" name="packages_modules_adb" remote="reborn-mondrian" revision="56141d80ebf4e3c03a5eb46fbad86f102536d90c" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="packages_modules_Wifi" />
-  <project path="packages/modules/Wifi" name="packages_modules_Wifi" remote="reborn-mondrian" revision="98889b80e24eaaa36b1279fdd5dcc7b7d64f81fa" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <project path="packages/modules/Wifi" name="packages_modules_Wifi" remote="reborn-mondrian" revision="4c3d111c03ccb261168d25d4fb25c1b0b88f4e8e" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <remove-project name="frameworks_opt_telephony" />
-  <project path="frameworks/opt/telephony" name="frameworks_opt_telephony" remote="reborn-mondrian" revision="bdcb928db7c62f35ff7046372575b0894e7db558" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
+  <project path="frameworks/opt/telephony" name="frameworks_opt_telephony" remote="reborn-mondrian" revision="208f95c14c2da4ac4a9afbdf1a53136c3b67f417" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk,sysui-studio" />
   <remove-project name="packages_modules_Bluetooth" />
-  <project path="packages/modules/Bluetooth" name="packages_modules_Bluetooth" remote="reborn-mondrian" revision="6026aa850746abe992a9d48969abf74643c32aad" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
+  <project path="packages/modules/Bluetooth" name="packages_modules_Bluetooth" remote="reborn-mondrian" revision="e4221d249c72cafa844fd1be2fb841dd791e88ab" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk" />
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="5d4ba1eb396bc8c3b2a3171bf40c6c5126d0ef56" upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="cc2e0bd6bc2fca02ec301eaf8be374b4c3dbc845" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
-  <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="6e3f1d95740724f39d76daea9f0ed8df75cf7b81" upstream="refs/heads/bringup/a17-mondrian-files-photos-20261209" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
-  <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="555675f21f0e9ca1a32ad6171503e079a1f828e3" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="40f4c0eac371087eb43d61c15b5a22781d6f8a2c" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telecomm" />
-  <project path="packages/services/Telecomm" name="packages_services_Telecomm" remote="reborn-mondrian" revision="851d7a104a2f163ffea3ca2c6ccfa22223368323" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/services/Telecomm" name="packages_services_Telecomm" remote="reborn-mondrian" revision="533d1a3dc191677ebe6ffccc0d48592acac6ced0" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/external/wpa_supplicant_8" />
   <!-- wpa_supplicant_8: on top of the security bulletin, a WPA2-Personal
        connection through the driver SME (QCA) goes without the RSNXE to an
        AP that does not advertise it; such APs dropped the 4-way handshake
        after msg 2/4 (reason 23). -->
-  <project path="external/wpa_supplicant_8" name="external_wpa_supplicant_8" remote="reborn-mondrian" revision="f7ec5cc28b61f5f03c897019535fc0b054192b45" upstream="refs/heads/bringup/a17-mondrian-wifi-wpa2-rsnxe-20261211" groups="pdk" />
+  <project path="external/wpa_supplicant_8" name="external_wpa_supplicant_8" remote="reborn-mondrian" revision="3c1a80821f122933011abc868224ba3f7cba6dea" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk" />
   <remove-project name="platform/external/gptfdisk" />
   <project path="external/gptfdisk" name="external_gptfdisk" remote="reborn-mondrian" revision="3129a343e84115415d8647dbed2aecf82fca0c05" upstream="refs/heads/port/a17-gptfdisk-recovery-20261126" groups="pdk" />
   <remove-project name="platform/external/mksh" />
@@ -250,13 +259,19 @@
   <remove-project name="platform/packages/apps/Launcher3" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="d26cb518ca351a5bdb1653e28b141c6c00a72b3c" upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="fcc3f4d43be6e6b0a533ec80ba8fb4132a786468" upstream="refs/heads/bringup/a17-mondrian-dialog-corners-20261214" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="0ddcb6e88f39b225f6acfad30a1ae8df00974b71" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
-  <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="85c2c717bb1d13b5bf033056d0f9aa1dd02051e0" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
-  <project path="packages/providers/TelephonyProvider" name="packages_providers_TelephonyProvider" remote="reborn-mondrian" revision="0d1f1f77a84ca4b6afb6999df2dfb3cbc22bbc39" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/providers/TelephonyProvider" name="packages_providers_TelephonyProvider" remote="reborn-mondrian" revision="05ed4c1289feceff05bb3187b5ee0388854d1029" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/modules/Uwb" />
   <project path="packages/modules/Uwb" name="packages_modules_Uwb" remote="reborn-mondrian" revision="4cc833efd1929f99c7ba65952dd66dc5a20d5cd2" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/system/fs/fs_mgr" />
   <project path="system/fs/fs_mgr" name="system_fs_fs_mgr" remote="reborn-mondrian" revision="6ca0ebc09b61c9010c553472474041361707d5a0" upstream="refs/heads/bringup/a17-mondrian-legacy-vab-20261210" groups="pdk" />
+  <remove-project name="packages_modules_Permission" />
+  <project path="packages/modules/Permission" name="packages_modules_Permission" remote="reborn-mondrian" revision="150eae943867159dbcad43d4b7bbe6663d995147" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
+  <remove-project name="platform/external/avb" />
+  <project path="external/avb" name="external_avb" remote="reborn-mondrian" revision="9876afe8fea25c7760a2f622fb328d6fca8718a2" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk" />
+  <remove-project name="platform/system/media" />
+  <project path="system/media" name="system_media" remote="reborn-mondrian" revision="0a2f6e658229684850a6378b46c9d065b6aaf3bf" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk" />
 </manifest>
