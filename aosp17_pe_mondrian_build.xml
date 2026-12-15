@@ -202,7 +202,7 @@
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
-  <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="40f4c0eac371087eb43d61c15b5a22781d6f8a2c" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="69102a6e970fcf91821440e45e1f936d37234705" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telecomm" />
   <project path="packages/services/Telecomm" name="packages_services_Telecomm" remote="reborn-mondrian" revision="533d1a3dc191677ebe6ffccc0d48592acac6ced0" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/external/wpa_supplicant_8" />
