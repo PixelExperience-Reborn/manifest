@@ -75,13 +75,13 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="d820bc7ae487aa32add693e87c891d517d034c1c"
+           revision="b69e86b1f0061443084a9d1bb29e4c3a5e75e26d"
            upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="ec2c7039341762e0909e2b731b6ad5aa38fa6762"
+           revision="075279b8262011c16820445c1d7125d3eb9828e9"
            upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
            groups="device,mondrian" />
 
@@ -198,7 +198,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="cc2e0bd6bc2fca02ec301eaf8be374b4c3dbc845" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="596c2c495ff5688ec523860bfd43d3457a54de68" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
