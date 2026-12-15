@@ -257,7 +257,7 @@
        opened the way they stay open, and 24dp between the dock icons and the
        tray of the search bar. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="d26cb518ca351a5bdb1653e28b141c6c00a72b3c" upstream="refs/heads/bringup/a17-mondrian-double-tap-20261211" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="119a14483b6d7747b54cb4017a2a310b32be369e" upstream="refs/heads/bringup/a17-mondrian-recents-privacy-20261215" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="8d46ae4c377fb01e4bcee7aa3874bde267a7da8f" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
