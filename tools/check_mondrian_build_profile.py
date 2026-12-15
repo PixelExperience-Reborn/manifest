@@ -21,6 +21,9 @@ PINNED = {
     "vendor/aosp": "vendor_aosp",
     "vendor/xiaomi/sm8450-common": "proprietary_vendor_xiaomi_sm8450-common",
     "vendor/xiaomi/mondrian": "proprietary_vendor_xiaomi_mondrian",
+    # Screen resolution and partial screen update of the organization,
+    # installed by device/xiaomi/mondrian with its overlay.
+    "packages/apps/ScreenResolution": "packages_apps_ScreenResolution",
 }
 # Projects outside the organization, each at an immutable commit of its
 # recorded branch.
