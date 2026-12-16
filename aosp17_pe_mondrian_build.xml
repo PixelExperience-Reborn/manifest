@@ -75,7 +75,7 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="aa84eb866b44b6d3f7be084aeae3da3bdd3d68e2"
+           revision="4b629d3f41b89091c2a5a77a0020bf982e9a837c"
            upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
@@ -97,7 +97,7 @@
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="372d57fdd4ac32b6bc5522f53b4032ce40336223"
+           revision="3dde462b48afdf3dd972ebd6dd679788a3a10202"
            upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
            groups="device,mondrian" />
 
