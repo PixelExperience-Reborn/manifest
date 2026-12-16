@@ -75,13 +75,13 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="4b629d3f41b89091c2a5a77a0020bf982e9a837c"
+           revision="a00d6db2be406e19bab20af8494787e7bf7aad23"
            upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="bda1781f451ea50d60144fb975a8aa4218e567c2"
+           revision="627669fee3a94ea5a73ff8dfb993955de032a1f6"
            upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
            groups="device,mondrian" />
 
@@ -97,7 +97,7 @@
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="3dde462b48afdf3dd972ebd6dd679788a3a10202"
+           revision="9736259739c5d1b40a1d2fe1ec54e905313f4281"
            upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
            groups="device,mondrian" />
 
@@ -138,7 +138,7 @@
   <project path="packages/apps/ScreenResolution"
            name="packages_apps_ScreenResolution"
            remote="reborn-mondrian"
-           revision="699a6276059b730b6ad80235b3ba6c296285a737"
+           revision="8b50dd2df216e495db34f11b5a4b4c14532d22ac"
            upstream="refs/heads/bringup/a17-mondrian-screen-resolution-20261215" />
 
   <!-- PE product layer: A17 vendor/aosp with the custom_generator Soong
