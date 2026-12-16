@@ -262,10 +262,11 @@
        all apps search box, Circle to Search from the navigation handle, and
        the live clock "Depth" pinned at the top of the home screen, with a
        setting to turn it off, voice search and Lens of the Google app
-       opened the way they stay open, and 24dp between the dock icons and the
-       tray of the search bar. -->
+       opened the way they stay open, 24dp between the dock icons and the
+       tray of the search bar, and Recents that always finishes the live tile
+       when it is left, so no app stays on top of the home screen. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="119a14483b6d7747b54cb4017a2a310b32be369e" upstream="refs/heads/bringup/a17-mondrian-recents-privacy-20261215" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="2581974c1d5584cc86296cb23930bdac8d604baf" upstream="refs/heads/bringup/a17-mondrian-recents-live-tile-20261216" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="e7b066c87477f57626850be197550f19c2299480" upstream="refs/heads/bringup/a17-mondrian-flashlight-picker-20261215" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
