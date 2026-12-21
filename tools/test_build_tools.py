@@ -170,7 +170,31 @@ class BuildScriptTest(unittest.TestCase):
 
 
 class CameraAppPinTest(unittest.TestCase):
-    """The camera app is the stock HyperOS MIUI Camera of vendor/xiaomi/mondrian."""
+    """The camera app is MIUI Camera 5.3 of the cupid OTA, patched at build time."""
+
+    def test_build_script_reproduces_the_cupid_camera(self):
+        text = SCRIPT.read_text()
+        self.assertIn("--source device/xiaomi/mondrian/miuicamera/ota-source.json", text)
+        self.assertIn("--list device/xiaomi/mondrian/miuicamera/proprietary-files.txt"
+                      "=vendor/xiaomi/mondrian/miuicamera", text)
+        # After the stock extraction, which owns vendor/xiaomi/mondrian/proprietary.
+        self.assertLess(text.index('tee "$LOGS/proprietary.log"'), text.index('tee "$LOGS/miuicamera.log"'))
+
+    def test_smali_tools_are_synced(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(TOOLS.parent / "aosp17_pe_bootstrap.xml").getroot()
+        project = next(e for e in root.iter("project") if e.get("path") == "external/google-smali")
+        self.assertNotIn("notdefault", (project.get("groups") or "").split(","))
+        for name in ("aosp17_pe_mondrian_build.xml", "aosp17_pe_mondrian_source_audit.xml"):
+            removed = {e.get("name") for e in ET.parse(TOOLS.parent / name).getroot().iter("remove-project")}
+            self.assertNotIn("platform/external/google-smali", removed)
+
+    def test_no_stock_camera_framework_redirects(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(TOOLS.parent / "aosp17_pe_mondrian_build.xml").getroot()
+        project = next(e for e in root.iter("project") if e.get("path") == "frameworks/base")
+        # The REVIEW and CTA redirects of the stock camera (0f0b649d, 78bc4c1e) are not in the build.
+        self.assertEqual(project.get("revision"), "e7b066c87477f57626850be197550f19c2299480")
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET

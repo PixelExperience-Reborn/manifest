@@ -126,6 +126,15 @@ fi
 mkdir -p "$TREE/.cache"
 python3 device/xiaomi/sm8450-common/tools/extract_proprietary.py \
     --work "$TREE/.cache" --cache "$TREE/.cache/ota-images" 2>&1 | tee "$LOGS/proprietary.log"
+# MIUI Camera 5.3 (com.android.camera): reproduced from the official cupid
+# OTA pinned in device/xiaomi/mondrian/miuicamera/ota-source.json (only the
+# product image, hash-checked) into vendor/xiaomi/mondrian/miuicamera. The
+# build patches it with the smali patches of the device tree and signs it with
+# the platform key.
+python3 device/xiaomi/sm8450-common/tools/extract_proprietary.py \
+    --source device/xiaomi/mondrian/miuicamera/ota-source.json \
+    --list device/xiaomi/mondrian/miuicamera/proprietary-files.txt=vendor/xiaomi/mondrian/miuicamera \
+    --work "$TREE/.cache" --cache "$TREE/.cache/ota-images" 2>&1 | tee "$LOGS/miuicamera.log"
 # Gboard of the GApps edition: reproduced from the official Pixel OTA pinned
 # in vendor/aosp/gboard/gboard-source.json (only the APK's blocks are
 # downloaded, about 40 MB), hash-checked and cached. Before lunch: the
