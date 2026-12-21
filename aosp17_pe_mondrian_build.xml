@@ -75,8 +75,8 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="b00870a321d62758ade1f8b1916e32a224682052"
-           upstream="refs/heads/bringup/a17-mondrian-miuicamera-20261214"
+           revision="3cd5f99c73e57f9409673683bcfdda5a2fdb5d52"
+           upstream="refs/heads/bringup/a17-mondrian-miuicamera-cta-20261221"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
@@ -268,7 +268,7 @@
   <remove-project name="platform/packages/apps/Launcher3" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="2581974c1d5584cc86296cb23930bdac8d604baf" upstream="refs/heads/bringup/a17-mondrian-recents-live-tile-20261216" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="0f0b649d29019cd65adb81711123f699f2f54ccf" upstream="refs/heads/bringup/a17-mondrian-camera-review-20261216" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="78bc4c1e4b1417d81678778d74580a8fbe6400ca" upstream="refs/heads/bringup/a17-mondrian-miuicamera-cta-20261221" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
