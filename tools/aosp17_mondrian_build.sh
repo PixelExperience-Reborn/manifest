@@ -31,7 +31,11 @@ KEEP_GOING="${KEEP_GOING:-true}"
 MANIFEST_URL="https://github.com/PixelExperience-Reborn/manifest"
 MANIFEST_BRANCH="${MANIFEST_BRANCH:?branch of this manifest repository}"
 MANIFEST_FILE="aosp17_pe_mondrian_build.xml"
-REPO_LAUNCHER_URL="https://storage.googleapis.com/git-repo-downloads/repo"
+# The repo launcher 2.71, from its release tag (gitiles serves the file in
+# base64). The storage.googleapis.com copy always holds the newest launcher,
+# so a fixed hash against it breaks the first sync of a new tree whenever
+# Google releases one.
+REPO_LAUNCHER_URL="https://gerrit.googlesource.com/git-repo/+/refs/tags/v2.71/repo?format=TEXT"
 REPO_LAUNCHER_SHA256="05f571deafd6ed6da0d20fa707dde29aa5624dbf35553d697a40dbdd4c8d178a"  # repo launcher 2.71
 MIN_FREE_GB=500
 
@@ -70,7 +74,7 @@ fi
 
 # Pinned repo launcher.
 if ! echo "$REPO_LAUNCHER_SHA256  $TREE/.bin/repo" | sha256sum -c --status 2>/dev/null; then
-    curl -fsSL "$REPO_LAUNCHER_URL" -o "$TREE/.bin/repo.new"
+    curl -fsSL --retry 4 "$REPO_LAUNCHER_URL" | base64 -d > "$TREE/.bin/repo.new"
     echo "$REPO_LAUNCHER_SHA256  $TREE/.bin/repo.new" | sha256sum -c --quiet
     mv "$TREE/.bin/repo.new" "$TREE/.bin/repo"
     chmod +x "$TREE/.bin/repo"
