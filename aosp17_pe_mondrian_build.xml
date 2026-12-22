@@ -75,8 +75,8 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="0b202ba08f3de1555a5ce95f4f4c09d6a7ce14ef"
-           upstream="refs/heads/bringup/a17-mondrian-camvideo-20261222"
+           revision="0d58a23d1bd2098ab726fdc856cf739d7f524126"
+           upstream="refs/heads/bringup/a17-mondrian-vidhance-20261222"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
@@ -97,8 +97,8 @@
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="1ed62e31cdbe8be04ae8a245b887c7114b045025"
-           upstream="refs/heads/bringup/a17-mondrian-cupidcam-20261221"
+           revision="081df12d583d3105e46cd6a944d10f2fc4b72d46"
+           upstream="refs/heads/bringup/a17-mondrian-vidhance-20261222"
            groups="device,mondrian" />
 
   <!-- Prebuilt kernel release of our kernel CI (Image, Cape DTBs, dtbo.img,
@@ -269,10 +269,12 @@
        the live clock "Depth" pinned at the top of the home screen, with a
        setting to turn it off, voice search and Lens of the Google app
        opened the way they stay open, 24dp between the dock icons and the
-       tray of the search bar, and Recents that always finishes the live tile
-       when it is left, so no app stays on top of the home screen. -->
+       tray of the search bar, Recents that always finishes the live tile
+       when it is left, so no app stays on top of the home screen, and
+       Recents that stays in the orientation of the home screen when the
+       device tilts. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="ed8ab28116a96ced6828870d6e1533f302f9d5f4" upstream="refs/heads/bringup/a17-mondrian-launcher-glass-20261222" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="316bbdb6fdd0f87b3983de94b595181ed02ee3f6" upstream="refs/heads/bringup/a17-mondrian-recents-rotation-20261222" groups="pdk-fs,sysui-studio" />
   <!-- ThemePicker of AOSP 17 ("Wallpaper & style"): a custom color is
        applied with its full palette in every style (the seed-only preset left
        the wallpaper palette in place), the custom color can be deleted, and
