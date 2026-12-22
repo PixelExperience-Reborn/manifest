@@ -270,7 +270,7 @@
        tray of the search bar, and Recents that always finishes the live tile
        when it is left, so no app stays on top of the home screen. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="9f69d81379b4156f223b4e1ed850eb2de7200cd2" upstream="refs/heads/bringup/a17-mondrian-launcher-glass-20261222" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="ed8ab28116a96ced6828870d6e1533f302f9d5f4" upstream="refs/heads/bringup/a17-mondrian-launcher-glass-20261222" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="103de485a878eb6fc63ba22427f80bf0244c3642" upstream="refs/heads/bringup/a17-mondrian-a18-ui-20261222" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
