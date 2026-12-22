@@ -206,7 +206,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="e78136c14cab448c95e7b0b3a82bd9f0b1aec6c4" upstream="refs/heads/bringup/a17-mondrian-a18-ui-20261222" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="2dcb91c964f7d0f5cbcc284634b702e99ea72744" upstream="refs/heads/bringup/a17-mondrian-a18-ui-20261222" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
@@ -272,7 +272,7 @@
   <remove-project name="platform/packages/apps/Launcher3" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="9f69d81379b4156f223b4e1ed850eb2de7200cd2" upstream="refs/heads/bringup/a17-mondrian-launcher-glass-20261222" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="5ca93c0915635257f8accb20625948559b494194" upstream="refs/heads/bringup/a17-mondrian-a18-ui-20261222" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="c6ca0251a2931e95735dda6a11cdcba67cab0b60" upstream="refs/heads/bringup/a17-mondrian-a18-ui-20261222" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />

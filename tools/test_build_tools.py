@@ -194,9 +194,9 @@ class CameraAppPinTest(unittest.TestCase):
         root = ET.parse(TOOLS.parent / "aosp17_pe_mondrian_build.xml").getroot()
         project = next(e for e in root.iter("project") if e.get("path") == "frameworks/base")
         # The REVIEW and CTA redirects of the stock camera (0f0b649d, 78bc4c1e) are not in the build:
-        # 5ca93c09 is e7b066c8 plus the A18-style UI work (hearing card, home time, status bar,
+        # c6ca0251 is e7b066c8 plus the A18-style UI work (hearing card, home time, status bar,
         # pause point, rules, colour notification icons), none of which carries them.
-        self.assertEqual(project.get("revision"), "5ca93c0915635257f8accb20625948559b494194")
+        self.assertEqual(project.get("revision"), "c6ca0251a2931e95735dda6a11cdcba67cab0b60")
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
