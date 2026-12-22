@@ -197,7 +197,7 @@ class CameraAppPinTest(unittest.TestCase):
         # 3c26661e is e7b066c8 plus the A18-style UI work (hearing card, home time, status bar,
         # pause point, rules, colour notification icons, media card third row), none of which
         # carries them.
-        self.assertEqual(project.get("revision"), "3c26661e8506858fbe8ccdeb309d5e414801e4dd")
+        self.assertEqual(project.get("revision"), "9069afeb54c813fe3807e752c2dc79cfefcfad99")
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
