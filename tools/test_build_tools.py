@@ -251,6 +251,20 @@ class CameraAppPinTest(unittest.TestCase):
         self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
         self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-mondrian-vibrator-")
 
+    def test_qualcomm_sepolicy_is_at_the_paths_sm8450_common_includes(self):
+        # BoardConfigCommon.mk includes device/qcom/sepolicy_vndr/sm8450/SEPolicy.mk, which
+        # sets QSSI_SEPOLICY_PATH := device/qcom/sepolicy: both paths are fixed.
+        import xml.etree.ElementTree as ET
+        root = ET.parse(TOOLS.parent / "aosp17_pe_mondrian_build.xml").getroot()
+        for path, name in (("device/qcom/sepolicy_vndr/sm8450", "device_qcom_sepolicy_vndr_sm8450"),
+                           ("device/qcom/sepolicy", "device_qcom_sepolicy")):
+            with self.subTest(path=path):
+                project = next(e for e in root.iter("project") if e.get("path") == path)
+                self.assertEqual(project.get("name"), name)
+                self.assertEqual(project.get("remote"), "reborn-mondrian")
+                self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
+                self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-mondrian-sepolicy-")
+
 
 class WorktreeRestoreTest(unittest.TestCase):
     """Missing files come back; the build server's own changes stay."""

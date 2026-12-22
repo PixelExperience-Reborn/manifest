@@ -75,14 +75,14 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="5d93571a3db4868283a3bfc6424814e39c21d157"
-           upstream="refs/heads/bringup/a17-mondrian-hyperos-haptics-20261222"
+           revision="84fcd8832fdf97ef62f9921cf5b56e3c28848458"
+           upstream="refs/heads/bringup/a17-mondrian-sepolicy-20261222"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="d73e54da2171b01a3c323ceb984f6ffc3cd3e7f2"
-           upstream="refs/heads/bringup/a17-mondrian-hyperos-haptics-20261222"
+           revision="774145e699f8e00d4ad363776311bdf7a14d45a4"
+           upstream="refs/heads/bringup/a17-mondrian-sepolicy-20261222"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -262,6 +262,15 @@
        mondrian review branch (Glink errno and EOF, pattern buffer ownership),
        on the qcom-hv-haptics EV_FF device of the stock kernel. -->
   <project path="vendor/qcom/opensource/vibrator" name="vendor_qcom_opensource_vibrator" remote="reborn-mondrian" revision="0e932e4453f390d2e03d0ac58d770324f5accaea" upstream="refs/heads/port/a17-mondrian-vibrator-primitives-20261202" groups="pdk" />
+  <!-- Qualcomm SELinux policy of sm8450, the Qualcomm part of the stock
+       OS3.0.8.0 policy (656 of its 664 Qualcomm types).
+       device/xiaomi/sm8450-common includes the SEPolicy.mk of
+       sepolicy_vndr/sm8450 (vendor policy of TARGET_BOARD_PLATFORM taro),
+       which adds the system_ext and product policy of device/qcom/sepolicy.
+       The QSSI SEPolicy.mk of device/qcom/sepolicy, whose append.sh rewrites
+       prebuilt policy while the makefiles are read, is not included. -->
+  <project path="device/qcom/sepolicy_vndr/sm8450" name="device_qcom_sepolicy_vndr_sm8450" remote="reborn-mondrian" revision="745c914099b00e830ef06327ec73abfdaaf680f7" upstream="refs/heads/port/a17-mondrian-sepolicy-20261222" groups="device,mondrian" />
+  <project path="device/qcom/sepolicy" name="device_qcom_sepolicy" remote="reborn-mondrian" revision="dbf3015c30b95aa806f3aa5156d698dec30caef1" upstream="refs/heads/port/a17-mondrian-sepolicy-20261222" groups="device,mondrian" />
   <!-- Launcher3 of AOSP 17: the hotseat search bar width on phone grids, the
        settings of the home screen search bar, the Pixel style search bar of
        the home screen in the colors of the wallpaper, the Pixel layout of the

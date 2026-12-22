@@ -49,6 +49,11 @@ ADDED = {
     # Qualcomm thermal HAL (AIDL thermal 3, CLO QSSI17) with the mondrian
     # skin sensor; the stock HIDL 2.0 service fails on this board.
     "hardware/qcom-caf/thermal": "hardware_qcom-caf_thermal",
+    # Qualcomm SELinux policy of sm8450 (the Qualcomm part of the stock
+    # policy): sm8450-common includes sepolicy_vndr/sm8450/SEPolicy.mk, which
+    # adds the system_ext and product policy of device/qcom/sepolicy.
+    "device/qcom/sepolicy_vndr/sm8450": "device_qcom_sepolicy_vndr_sm8450",
+    "device/qcom/sepolicy": "device_qcom_sepolicy",
 }
 # The prebuilt kernel release lives on the default branch of its repository.
 KERNEL_RELEASE = ("device/xiaomi/mondrian-kernel", "android_device_xiaomi_mondrian-kernel")
