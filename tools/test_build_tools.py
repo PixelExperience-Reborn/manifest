@@ -201,7 +201,7 @@ class CameraAppPinTest(unittest.TestCase):
         # the native vibrator providers find vibratorfeature too; 581de156 adds pocket mode and
         # the face down detection switch; d6f7545a restarts background apps when the screen
         # resolution changes.
-        self.assertEqual(project.get("revision"), "d6f7545a84d8380bf7af290d3f6a7ba8d7e123cc")
+        self.assertEqual(project.get("revision"), "6f69672846d3f5f6c0884faa6dbd0b9d496dea1f")
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
