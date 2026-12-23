@@ -75,14 +75,14 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="5d93571a3db4868283a3bfc6424814e39c21d157"
-           upstream="refs/heads/bringup/a17-mondrian-hyperos-haptics-20261222"
+           revision="3ea654d1051bc1d014247d05a032e9abf7a58336"
+           upstream="refs/heads/bringup/a17-mondrian-permissive-20261223-tree"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="69a6c343e157db9f3cd37a6ef1139d0ef2c3ee57"
-           upstream="refs/heads/bringup/a17-mondrian-hanglog-20261223"
+           revision="3aaef9c9e03eb4bde1f2bf4ee1bae7d6e3497af9"
+           upstream="refs/heads/bringup/a17-mondrian-permissive-20261223"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -97,8 +97,8 @@
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="fbc4d031b84208a63f8fbc3ff41956970929233a"
-           upstream="refs/heads/bringup/a17-mondrian-hanglog-20261223"
+           revision="c5d3514bdb62a47e7c6b6181ffbdbf690978692b"
+           upstream="refs/heads/bringup/a17-mondrian-permissive-20261223"
            groups="device,mondrian" />
 
   <!-- Prebuilt kernel release of our kernel CI (Image, Cape DTBs, dtbo.img,
@@ -274,7 +274,7 @@
        Recents that stays in the orientation of the home screen when the
        device tilts. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="d33538bdec12c800cf7c8e38423161d2d466a071" upstream="refs/heads/bringup/a17-mondrian-recents-rotation-20261222" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="0aac75e319a7e57423ba697da3ea95fa14611425" upstream="refs/heads/bringup/a17-mondrian-recents-rotation-20261222" groups="pdk-fs,sysui-studio" />
   <!-- ThemePicker of AOSP 17 ("Wallpaper & style"): a custom color is
        applied with its full palette in every style (the seed-only preset left
        the wallpaper palette in place), the custom color can be deleted, and
@@ -283,7 +283,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="b6be08dc504fe597f8096351fc1154889758bb28" upstream="refs/heads/bringup/a17-mondrian-palette-20261222" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="9afcf991786eb63f128125ac0917b63e992af0f0" upstream="refs/heads/bringup/a17-mondrian-media-20261222" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="e9f07afbeb476742566ee2e4d4d8a84566323a7f" upstream="refs/heads/bringup/a17-mondrian-media-20261222" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />

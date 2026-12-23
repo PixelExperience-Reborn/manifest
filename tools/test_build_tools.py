@@ -196,8 +196,10 @@ class CameraAppPinTest(unittest.TestCase):
         # The REVIEW and CTA redirects of the stock camera (0f0b649d, 78bc4c1e) are not in the build:
         # 3c26661e is e7b066c8 plus the A18-style UI work (hearing card, home time, status bar,
         # pause point, rules, colour notification icons, media card third row), none of which
-        # carries them.
-        self.assertEqual(project.get("revision"), "9afcf991786eb63f128125ac0917b63e992af0f0")
+        # carries them; 9232bfa5 adds to it the media pills, one player at a time, the
+        # vibratorfeature connection and session actions for older media apps; e9f07afb lets
+        # the native vibrator providers find vibratorfeature too.
+        self.assertEqual(project.get("revision"), "e9f07afbeb476742566ee2e4d4d8a84566323a7f")
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
