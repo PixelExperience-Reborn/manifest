@@ -75,13 +75,13 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="724abef6534316df2bd7002d956f3e024c17bd37"
+           revision="23fb902d38f1af4d5d16ba1fe0a49f3127468c40"
            upstream="refs/heads/bringup/a17-mondrian-sepolicy-20261222"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="84984786af9f71a07d6b1ff708f8f5f2ea9c202e"
+           revision="9aab5522021b1a0d6d47fc9639219fbcc4c128d1"
            upstream="refs/heads/bringup/a17-mondrian-sepolicy-20261222"
            groups="device,mondrian" />
 
@@ -292,7 +292,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="b6be08dc504fe597f8096351fc1154889758bb28" upstream="refs/heads/bringup/a17-mondrian-palette-20261222" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="9232bfa5246851e11638b36607b0fa78c1b0b444" upstream="refs/heads/bringup/a17-mondrian-media-20261222" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="e9f07afbeb476742566ee2e4d4d8a84566323a7f" upstream="refs/heads/bringup/a17-mondrian-media-20261222" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
