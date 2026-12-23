@@ -283,7 +283,7 @@
        Recents that stays in the orientation of the home screen when the
        device tilts. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="d33538bdec12c800cf7c8e38423161d2d466a071" upstream="refs/heads/bringup/a17-mondrian-recents-rotation-20261222" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="0aac75e319a7e57423ba697da3ea95fa14611425" upstream="refs/heads/bringup/a17-mondrian-recents-rotation-20261222" groups="pdk-fs,sysui-studio" />
   <!-- ThemePicker of AOSP 17 ("Wallpaper & style"): a custom color is
        applied with its full palette in every style (the seed-only preset left
        the wallpaper palette in place), the custom color can be deleted, and
