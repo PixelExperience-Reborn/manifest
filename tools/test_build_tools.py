@@ -212,7 +212,7 @@ class CameraAppPinTest(unittest.TestCase):
         # resolution changes; 43e9a7ae checks face unlock tokens against the secure user id;
         # d965aa1d leaves the face engine out of the camera indicator and puts the lock screen
         # padlock at the top.
-        self.assertEqual(project.get("revision"), "68938ddc2630d2c930a87f9af928add3c8126e24")
+        self.assertEqual(project.get("revision"), "fca80ad96d7dbb847ebfebb3aae9d0a1cbabf6b0")
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
