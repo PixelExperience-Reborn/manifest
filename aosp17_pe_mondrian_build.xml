@@ -75,7 +75,7 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="d9ae4249f706d8f1d3ead505581fcc8d2fa8165c"
+           revision="2669a111e66eaeb118d87dd407d5eb1c93fd995d"
            upstream="refs/heads/bringup/a17-mondrian-sepolicy-20261222"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
@@ -146,8 +146,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="18e3e3a5d39b4ff3e63b242df7b7b915420ffd9e"
-           upstream="refs/heads/bringup/a17-mondrian-storage-folders-20261224" />
+           revision="107f816363359064aefaf1ec5eef7fc1734c6cc9"
+           upstream="refs/heads/bringup/a17-mondrian-settings-search-20261224" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
@@ -196,7 +196,7 @@
   <remove-project name="frameworks_native" />
   <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="103f63ef0aea9506b8475fc889b7daf0bfc8c3e1" upstream="refs/heads/bringup/a17-mondrian-vibratorfeature-20261222" groups="pdk,sysui-studio" />
   <remove-project name="hardware_interfaces" />
-  <project path="hardware/interfaces" name="hardware_interfaces" remote="reborn-mondrian" revision="1a7a10958f2c6d7a3f22d260ba4769d339a531b5" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
+  <project path="hardware/interfaces" name="hardware_interfaces" remote="reborn-mondrian" revision="034cf4c175cc3cf6bab1a8402d586c2760cbf33c" upstream="refs/heads/bringup/a17-mondrian-btaudio-ldac-20261224" groups="pdk,sysui-studio" />
   <remove-project name="packages_modules_adb" />
   <project path="packages/modules/adb" name="packages_modules_adb" remote="reborn-mondrian" revision="56141d80ebf4e3c03a5eb46fbad86f102536d90c" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="packages_modules_Wifi" />
@@ -208,7 +208,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="631aa6772df79849bebd108bb9c6d381b1c05b53" upstream="refs/heads/bringup/a17-mondrian-face-20261224" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="64ef29ade08cd073fe26bf8bcf755af572efb0d9" upstream="refs/heads/bringup/a17-mondrian-face-20261224" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
@@ -292,7 +292,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="b6be08dc504fe597f8096351fc1154889758bb28" upstream="refs/heads/bringup/a17-mondrian-palette-20261222" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="e412dfb43f890bc89942fc84ea3784d03021774a" upstream="refs/heads/bringup/a17-mondrian-face-20261224" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="fca80ad96d7dbb847ebfebb3aae9d0a1cbabf6b0" upstream="refs/heads/bringup/a17-mondrian-face-20261224" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
@@ -302,7 +302,7 @@
   <remove-project name="platform/system/fs/fs_mgr" />
   <project path="system/fs/fs_mgr" name="system_fs_fs_mgr" remote="reborn-mondrian" revision="6ca0ebc09b61c9010c553472474041361707d5a0" upstream="refs/heads/bringup/a17-mondrian-legacy-vab-20261210" groups="pdk" />
   <remove-project name="packages_modules_Permission" />
-  <project path="packages/modules/Permission" name="packages_modules_Permission" remote="reborn-mondrian" revision="150eae943867159dbcad43d4b7bbe6663d995147" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/modules/Permission" name="packages_modules_Permission" remote="reborn-mondrian" revision="c14d9a15852824fa6672a62a32f38f683430ff93" upstream="refs/heads/bringup/a17-mondrian-safety-buttons-20261224" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/external/avb" />
   <project path="external/avb" name="external_avb" remote="reborn-mondrian" revision="9876afe8fea25c7760a2f622fb328d6fca8718a2" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk" />
   <remove-project name="platform/system/media" />
