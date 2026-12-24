@@ -293,7 +293,7 @@
   <remove-project name="platform/system/fs/fs_mgr" />
   <project path="system/fs/fs_mgr" name="system_fs_fs_mgr" remote="reborn-mondrian" revision="6ca0ebc09b61c9010c553472474041361707d5a0" upstream="refs/heads/bringup/a17-mondrian-legacy-vab-20261210" groups="pdk" />
   <remove-project name="packages_modules_Permission" />
-  <project path="packages/modules/Permission" name="packages_modules_Permission" remote="reborn-mondrian" revision="150eae943867159dbcad43d4b7bbe6663d995147" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/modules/Permission" name="packages_modules_Permission" remote="reborn-mondrian" revision="c14d9a15852824fa6672a62a32f38f683430ff93" upstream="refs/heads/bringup/a17-mondrian-safety-buttons-20261224" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/external/avb" />
   <project path="external/avb" name="external_avb" remote="reborn-mondrian" revision="9876afe8fea25c7760a2f622fb328d6fca8718a2" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk" />
   <remove-project name="platform/system/media" />
