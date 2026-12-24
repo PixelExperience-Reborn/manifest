@@ -75,7 +75,7 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="fdb39db936a26e329d5387a6a2159c08e1ed27a3"
+           revision="87a34d36c0745aa0a292bdacd4abd19f11a74697"
            upstream="refs/heads/bringup/a17-mondrian-permissive-20261223-tree"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
