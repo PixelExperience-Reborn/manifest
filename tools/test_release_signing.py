@@ -256,7 +256,8 @@ class PlanTest(unittest.TestCase):
         self.assert_refused("userdebug sepolicy",
                             extra=["SYSTEM_EXT/etc/selinux/userdebug_plat_sepolicy.cil"])
         self.assert_refused("debuggable boot ramdisk", extra=["BOOT/RAMDISK/force_debuggable"])
-        self.assert_refused("cts_uicc_2021", apkcerts=APKCERTS + apk("Uicc.apk", f"{SEC}/cts_uicc_2021"))
+        self.assert_refused(r"Uicc\.apk: no release key for the AOSP certificate cts_uicc_2021",
+                            apkcerts=APKCERTS + apk("Uicc.apk", f"{SEC}/cts_uicc_2021"))
         self.assert_refused("OTA key", otakeys="vendor/x/ota.x509.pem\n")
         no_vbmeta = {k: v for k, v in base.items() if not k.startswith("avb_vbmeta_key")}
         self.assert_refused("vbmeta would keep its key", misc=no_vbmeta)

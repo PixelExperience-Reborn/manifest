@@ -160,12 +160,13 @@ def make_plan(zf, store):
     devkey = misc.get("default_system_dev_certificate", DEFAULT_DEV_CERTIFICATE)
     devdir = os.path.dirname(devkey)
 
-    def store_key_for(cert_noext):
+    def store_key_for(cert_noext, signed=None):
         if os.path.dirname(cert_noext) == devdir:
             base = os.path.basename(cert_noext)
             name = "releasekey" if base in ("testkey", "devkey") else base
             if name not in keys.APK_KEYS:
-                errors.append(f"no release key for the AOSP certificate {base} (not in the key store layout)")
+                what = f"{signed}: " if signed else ""
+                errors.append(f"{what}no release key for the AOSP certificate {base} (not in the key store layout)")
                 return None
         else:
             # Any other certificate of the source tree is a published test key.
@@ -185,7 +186,7 @@ def make_plan(zf, store):
             errors.append(f"{a['name']}: unexpected certificate {cert!r} in META/apkcerts.txt")
             continue
         src = cert[:-len(CERT_SUFFIX)]
-        dest = store_key_for(src)
+        dest = store_key_for(src, a["name"])
         if dest:
             plan.key_map[src] = dest
             plan.apk_expect[a["name"]] = dest
@@ -198,7 +199,7 @@ def make_plan(zf, store):
         if os.path.dirname(src) != devdir:
             errors.append(f"OTA key {k} is not an AOSP key of {devdir}")
             continue
-        dest = store_key_for(src)
+        dest = store_key_for(src, "OTA key")
         if dest:
             plan.key_map[src] = dest
             plan.ota_keys.append(dest)
