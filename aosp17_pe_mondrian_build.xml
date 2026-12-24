@@ -75,13 +75,13 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="a5574890b1bcd3002413526303775249ad17d92a"
+           revision="53b79ae4b4e7d22371e0cd34346322c72d81706a"
            upstream="refs/heads/bringup/a17-mondrian-permissive-20261223-tree"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="a66b064334a3450634b9445e2307a4e36d142891"
+           revision="4cb5b9bcb23b94035c556da50cddf8bc6ed9a6ba"
            upstream="refs/heads/bringup/a17-mondrian-permissive-20261223"
            groups="device,mondrian" />
 
@@ -97,7 +97,7 @@
   <project path="vendor/xiaomi/mondrian"
            name="proprietary_vendor_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="c5d3514bdb62a47e7c6b6181ffbdbf690978692b"
+           revision="8774add0d3475f1fcd1f97099c8bdef53ad3bd0c"
            upstream="refs/heads/bringup/a17-mondrian-permissive-20261223"
            groups="device,mondrian" />
 
@@ -208,7 +208,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="306728f1a7252b70351df3cb66e3f28e43ad2467" upstream="refs/heads/bringup/a17-mondrian-a18-ui-20261222" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="9e2fa3c006afa064013e0844f584bd36f458b980" upstream="refs/heads/bringup/a17-mondrian-face-20261224" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
@@ -283,7 +283,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="b6be08dc504fe597f8096351fc1154889758bb28" upstream="refs/heads/bringup/a17-mondrian-palette-20261222" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="aa25bf414ac9b8024b26205f6338c13be39927b8" upstream="refs/heads/bringup/a17-mondrian-media-20261222" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="9165d39f76492dfe60735b5d9126020e135be6c6" upstream="refs/heads/bringup/a17-mondrian-face-20261224" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />

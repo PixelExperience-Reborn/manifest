@@ -135,6 +135,14 @@ python3 device/xiaomi/sm8450-common/tools/extract_proprietary.py \
     --source device/xiaomi/mondrian/miuicamera/ota-source.json \
     --list device/xiaomi/mondrian/miuicamera/proprietary-files.txt=vendor/xiaomi/mondrian/miuicamera \
     --work "$TREE/.cache" --cache "$TREE/.cache/ota-images" 2>&1 | tee "$LOGS/miuicamera.log"
+# Face engine com.miui.face of the stock OS3.0.8.0 (face unlock): reproduced
+# from the official OTA of the stock extraction above (its cached product image,
+# hash-checked) into vendor/xiaomi/mondrian/miuiface. The build adds the miui.*
+# compat classes of the device tree and signs it with the platform key.
+python3 device/xiaomi/sm8450-common/tools/extract_proprietary.py \
+    --source device/xiaomi/sm8450-common/proprietary/ota-source.json \
+    --list device/xiaomi/mondrian/miuiface/proprietary-files.txt=vendor/xiaomi/mondrian/miuiface \
+    --work "$TREE/.cache" --cache "$TREE/.cache/ota-images" 2>&1 | tee "$LOGS/miuiface.log"
 # Gboard of the GApps edition: reproduced from the official Pixel OTA pinned
 # in vendor/aosp/gboard/gboard-source.json (only the APK's blocks are
 # downloaded, about 40 MB), hash-checked and cached. Before lunch: the

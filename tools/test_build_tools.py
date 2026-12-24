@@ -180,6 +180,15 @@ class CameraAppPinTest(unittest.TestCase):
         # After the stock extraction, which owns vendor/xiaomi/mondrian/proprietary.
         self.assertLess(text.index('tee "$LOGS/proprietary.log"'), text.index('tee "$LOGS/miuicamera.log"'))
 
+    def test_build_script_reproduces_the_stock_face_engine(self):
+        text = SCRIPT.read_text()
+        # The stock OTA, without its default firmware and kernel lists (--source).
+        self.assertIn("--source device/xiaomi/sm8450-common/proprietary/ota-source.json \\\n"
+                      "    --list device/xiaomi/mondrian/miuiface/proprietary-files.txt"
+                      "=vendor/xiaomi/mondrian/miuiface", text)
+        # After the stock extraction, whose cached product image it reuses.
+        self.assertLess(text.index('tee "$LOGS/proprietary.log"'), text.index('tee "$LOGS/miuiface.log"'))
+
     def test_smali_tools_are_synced(self):
         import xml.etree.ElementTree as ET
         root = ET.parse(TOOLS.parent / "aosp17_pe_bootstrap.xml").getroot()
@@ -201,7 +210,7 @@ class CameraAppPinTest(unittest.TestCase):
         # the native vibrator providers find vibratorfeature too; 581de156 adds pocket mode and
         # the face down detection switch; d6f7545a restarts background apps when the screen
         # resolution changes.
-        self.assertEqual(project.get("revision"), "aa25bf414ac9b8024b26205f6338c13be39927b8")
+        self.assertEqual(project.get("revision"), "9165d39f76492dfe60735b5d9126020e135be6c6")
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
