@@ -281,7 +281,7 @@
        the color previews of the shade and the widget picker show localized
        text and the tile states in the previewed colors. -->
   <remove-project name="platform/packages/apps/ThemePicker" />
-  <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="b6be08dc504fe597f8096351fc1154889758bb28" upstream="refs/heads/bringup/a17-mondrian-palette-20261222" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="2a7deae357811f9bddd31ec1c39ec35d972ae0ab" upstream="refs/heads/bringup/a17-mondrian-pureblack-preview-20261224" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="fca80ad96d7dbb847ebfebb3aae9d0a1cbabf6b0" upstream="refs/heads/bringup/a17-mondrian-face-20261224" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
