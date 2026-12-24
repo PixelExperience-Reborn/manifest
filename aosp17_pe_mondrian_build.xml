@@ -146,8 +146,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="18e3e3a5d39b4ff3e63b242df7b7b915420ffd9e"
-           upstream="refs/heads/bringup/a17-mondrian-storage-folders-20261224" />
+           revision="fe6ae158a7778be5f1104b99d7b10dc4eac35cbe"
+           upstream="refs/heads/bringup/a17-mondrian-gms-location-20261224" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
@@ -196,7 +196,7 @@
   <remove-project name="frameworks_native" />
   <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="103f63ef0aea9506b8475fc889b7daf0bfc8c3e1" upstream="refs/heads/bringup/a17-mondrian-vibratorfeature-20261222" groups="pdk,sysui-studio" />
   <remove-project name="hardware_interfaces" />
-  <project path="hardware/interfaces" name="hardware_interfaces" remote="reborn-mondrian" revision="1a7a10958f2c6d7a3f22d260ba4769d339a531b5" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk,sysui-studio" />
+  <project path="hardware/interfaces" name="hardware_interfaces" remote="reborn-mondrian" revision="034cf4c175cc3cf6bab1a8402d586c2760cbf33c" upstream="refs/heads/bringup/a17-mondrian-btaudio-ldac-20261224" groups="pdk,sysui-studio" />
   <remove-project name="packages_modules_adb" />
   <project path="packages/modules/adb" name="packages_modules_adb" remote="reborn-mondrian" revision="56141d80ebf4e3c03a5eb46fbad86f102536d90c" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="packages_modules_Wifi" />
