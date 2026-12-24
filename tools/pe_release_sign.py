@@ -63,6 +63,15 @@ APK_SIG_BLOCK_MAGIC = b"APK Sig Block 42"
 APK_SIGNATURE_SCHEME_V3 = 0xf05368c0
 APK_SIGNATURE_SCHEME_V2 = 0x7109871a
 PROP_FILES = ("build.prop", "/default.prop", "/prop.default")
+# The CTS shim APEX (build/make/target/product/updatable_apex.mk) is a
+# prebuilt of system/apex that AOSP signs with its test keys on purpose: the
+# CTS staged-install tests update it with shim versions signed with the same
+# keys, and apexd (apexd/apex_shim.cpp) accepts an update of it only when the
+# SHA-512 of the update is listed in etc/hash.txt of the preinstalled shim.
+# It keeps that signature, as sign_target_files_apks keeps every PRESIGNED
+# APEX, but only when it is the unmodified AOSP prebuilt of the tree.
+CTS_SHIM_APEX = "com.android.apex.cts.shim.apex"
+CTS_SHIM_PREBUILTS = "system/apex/shim/prebuilts/*/com.android.apex.cts.shim.v1.apex"
 
 
 class SignError(Exception):
@@ -118,6 +127,7 @@ class Plan:
         self.payload_test_keys = set()  # public payload keys of the source tree (avbpubkey files)
         self.ota_keys = []
         self.not_in_image = []       # "<APK> (<certificate>)": listed in META/apkcerts.txt, not in the build
+        self.cts_shim = None         # (path in the target-files, SHA-256) of the AOSP CTS shim APEX
 
     def sign_args(self, store):
         args = ["-o", "-d", str(store)]
@@ -369,6 +379,7 @@ def check_presigned(zf, plan, tree):
     once the platform key is the release one.
     """
     forbidden = public_test_certificates(plan, tree)
+    shim_prebuilts = {keys.sha256_hex(p.read_bytes()) for p in sorted(Path(tree).glob(CTS_SHIM_PREBUILTS))}
     errors, count = [], 0
     for name in zf.namelist():
         base = os.path.basename(name)
@@ -379,12 +390,20 @@ def check_presigned(zf, plan, tree):
         else:
             continue
         count += 1
+        data = zf.read(name)
         try:
-            sha = keys.sha256_hex(signer_certificate(zf.read(name)))
+            sha = keys.sha256_hex(signer_certificate(data))
         except READ_ERRORS as e:
             errors.append(f"{name}: PRESIGNED but its signature cannot be read ({e})")
             continue
-        if sha in forbidden:
+        if sha in forbidden and base == CTS_SHIM_APEX:
+            digest = keys.sha256_hex(data)
+            if digest in shim_prebuilts:
+                plan.cts_shim = (name, digest)
+            else:
+                errors.append(f"{name}: signed with the public test certificate {forbidden[sha]} but not "
+                              f"the CTS shim APEX of AOSP ({CTS_SHIM_PREBUILTS} of the tree)")
+        elif sha in forbidden:
             errors.append(f"{name}: PRESIGNED with the public test certificate {forbidden[sha]}; "
                           "declare its real certificate (platform, ...) so that it is signed for release")
     return errors, count
@@ -436,6 +455,11 @@ def verify(signed_tf, ota, store, plan, host_out, tree):
                     signed_by[Path(expect).name] = signed_by.get(Path(expect).name, 0) + 1
             elif name.endswith((".apex", ".capex")):
                 expect = plan.apex_expect.get(base, "missing")
+                if expect is None and plan.cts_shim and name == plan.cts_shim[0]:
+                    if keys.sha256_hex(zf.read(name)) != plan.cts_shim[1]:
+                        errors.append(f"{name}: no longer the CTS shim APEX of AOSP")
+                    signed_by["APEX kept (AOSP CTS shim)"] = signed_by.get("APEX kept (AOSP CTS shim)", 0) + 1
+                    continue
                 if expect is None:
                     signed_by["APEX kept (PRESIGNED)"] = signed_by.get("APEX kept (PRESIGNED)", 0) + 1
                     continue
@@ -572,7 +596,11 @@ def run(args):
         errors, presigned = check_presigned(zf, plan, args.tree)
     if errors:
         raise SignError("the build cannot be signed for release:\n  " + "\n  ".join(errors))
-    print(f"PRESIGNED APKs and APEXes (they keep their own signature): {presigned}, none with a test key")
+    print(f"PRESIGNED APKs and APEXes (they keep their own signature): {presigned}, none with a test key"
+          + (", but the CTS shim APEX of AOSP" if plan.cts_shim else ""))
+    if plan.cts_shim:
+        print(f"{plan.cts_shim[0]}: the AOSP prebuilt, test-signed by AOSP on purpose; apexd accepts only "
+              "the updates of it listed in its etc/hash.txt")
     if plan.not_in_image:
         print("apps of the source tree that are not in the build (no release key needed): "
               + ", ".join(sorted(plan.not_in_image)))

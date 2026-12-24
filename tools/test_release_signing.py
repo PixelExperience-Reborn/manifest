@@ -460,6 +460,63 @@ Descriptors:
         self.assertTrue(any("otacerts.zip" in e for e in errors), errors)
         self.assertTrue(any("OTA package names another certificate" in e for e in errors), errors)
 
+    SHIM = "SYSTEM/apex/com.android.apex.cts.shim.apex"
+
+    def shim(self, payload=b"shim v1"):
+        apex = io.BytesIO()
+        with zipfile.ZipFile(apex, "w") as z:
+            z.writestr("apex_payload.img", payload)
+        return signed_apk_from(apex.getvalue(),
+                               {sign.APK_SIGNATURE_SCHEME_V3: scheme_block(keys.cert_der(self.tree / SEC / "testkey.x509.pem"))})
+
+    def shim_plan(self, tree_shim):
+        prebuilt = self.tree / "system/apex/shim/prebuilts/arm/com.android.apex.cts.shim.v1.apex"
+        prebuilt.parent.mkdir(parents=True, exist_ok=True)
+        prebuilt.write_bytes(tree_shim)
+        self.addCleanup(prebuilt.unlink)
+        apkcerts = apk("Settings.apk", f"{SEC}/platform") + apk("Chrome.apk", "PRESIGNED")
+        apexkeys = APEXKEYS.splitlines()[0] + "\n" + (
+            'name="com.android.apex.cts.shim.apex" public_key="PRESIGNED" private_key="PRESIGNED" '
+            'container_certificate="PRESIGNED" container_private_key="PRESIGNED" partition="system"\n')
+        return sign.make_plan(tf_zip(apkcerts, apexkeys), self.store)
+
+    def check_shim(self, plan, shim):
+        with tempfile.TemporaryDirectory() as root:
+            tf = Path(root) / "tf.zip"
+            with zipfile.ZipFile(tf, "w") as z:
+                z.writestr(self.SHIM, shim)
+            with zipfile.ZipFile(tf) as z:
+                return sign.check_presigned(z, plan, self.tree)
+
+    def test_aosp_cts_shim_apex_keeps_its_test_signature(self):
+        plan = self.shim_plan(self.shim())
+        errors, count = self.check_shim(plan, self.shim())
+        self.assertEqual((errors, count), ([], 1))
+        self.assertEqual(plan.cts_shim, (self.SHIM, keys.sha256_hex(self.shim())))
+        with tempfile.TemporaryDirectory() as root:
+            tf, ota = self.build(root)
+            with zipfile.ZipFile(tf, "a") as z:
+                z.writestr(self.SHIM, self.shim())
+            errors, report, _ = sign.verify(tf, ota, self.store, plan, self.host, self.tree)
+        self.assertEqual(errors, [])
+        self.assertEqual(report["signed"]["APEX kept (AOSP CTS shim)"], 1)
+
+    def test_changed_cts_shim_apex_is_refused(self):
+        plan = self.shim_plan(self.shim())
+        errors, _ = self.check_shim(plan, self.shim(payload=b"not the AOSP shim"))
+        self.assertTrue(errors and "not the CTS shim APEX of AOSP" in errors[0], errors)
+        self.assertIsNone(plan.cts_shim)
+
+    def test_cts_shim_apex_changed_by_the_signing_fails(self):
+        plan = self.shim_plan(self.shim())
+        self.assertEqual(self.check_shim(plan, self.shim())[0], [])
+        with tempfile.TemporaryDirectory() as root:
+            tf, ota = self.build(root)
+            with zipfile.ZipFile(tf, "a") as z:
+                z.writestr(self.SHIM, self.shim(payload=b"other"))
+            errors, _, _ = sign.verify(tf, ota, self.store, plan, self.host, self.tree)
+        self.assertTrue(any("no longer the CTS shim APEX of AOSP" in e for e in errors), errors)
+
     def test_presigned_app_with_a_test_key_is_found_before_signing(self):
         with tempfile.TemporaryDirectory() as root:
             tf = Path(root) / "tf.zip"
