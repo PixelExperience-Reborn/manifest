@@ -288,9 +288,16 @@ def init_store(store, bits=BITS):
         os.umask(old_umask)
 
 
-def ensure_apex_keys(store, apexes, bits=BITS):
-    """Create the keys of each APEX that has none. Returns the APEXes created."""
+def ensure_apex_keys(store, apexes, bits=BITS, payload_bits=None):
+    """Create the keys of each APEX that has none. Returns the APEXes created.
+
+    payload_bits: APEX -> RSA size its payload key must have (the size of the
+    key the build signed it with, which fixes the AVB algorithm of its
+    payload); `bits` for the others and for every container key. A payload
+    key of the store with another size is refused, never replaced.
+    """
     store = check_store(store)
+    payload_bits = payload_bits or {}
     created = []
     old_umask = os.umask(0o077)
     try:
@@ -298,15 +305,22 @@ def ensure_apex_keys(store, apexes, bits=BITS):
         for apex in sorted(set(apexes)):
             if not APEX_NAME.match(apex):
                 raise KeyStoreError(f"invalid APEX name {apex!r}")
+            want = payload_bits.get(apex, bits)
+            if want not in (2048, 4096, 8192):
+                raise KeyStoreError(f"APEX {apex}: unsupported payload key size {want}")
             files = _apex_key_files(store, apex)
             present = [f.exists() for f in files]
             if all(present):
+                have = rsa_modulus(files[2]).bit_length()
+                if have != want:
+                    raise KeyStoreError(f"APEX {apex}: the payload key of the store has {have} bits, its "
+                                        f"payload is signed for {want}-bit keys (SHA256_RSA{want})")
                 continue
             if any(present):
                 raise KeyStoreError(f"the keys of APEX {apex} are incomplete in the store; restore them from the backup")
             with tempfile.TemporaryDirectory(prefix=".new-", dir=store) as tmp:
                 pk8, pem = _make_apk_pair(tmp, apex, bits)
-                payload = _make_rsa_pem(tmp, f"{apex}.pem", bits)
+                payload = _make_rsa_pem(tmp, f"{apex}.pem", want)
                 for src, dest in zip((pk8, pem, payload), files):
                     _publish(src, dest)
             created.append(apex)

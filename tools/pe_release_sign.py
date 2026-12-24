@@ -128,6 +128,7 @@ class Plan:
         self.ota_keys = []
         self.not_in_image = []       # "<APK> (<certificate>)": listed in META/apkcerts.txt, not in the build
         self.cts_shim = None         # (path in the target-files, SHA-256) of the AOSP CTS shim APEX
+        self.payload_bits = {}       # APEX name (no extension) -> RSA size of its payload key in the build
 
     def sign_args(self, store):
         args = ["-o", "-d", str(store)]
@@ -137,16 +138,19 @@ class Plan:
             args += ["-e", f"{name}={key}"]
         for name, key in sorted(self.extra_payload.items()):
             args += ["--extra_apex_payload_key", f"{name}={key}"]
-        if self.extra_payload:
-            # apex_utils signs a payload with the algorithm of its old footer,
-            # which must fit the size of the key: an APEX signed in the tree
-            # with a 2048-bit test key would refuse the 4096-bit release key.
-            # The extra args come after that --algorithm, and avbtool takes
-            # the last one: every payload gets the algorithm of the store's keys.
-            args += ["--avb_apex_extra_args", f"--algorithm SHA256_RSA{keys.BITS}"]
         for part, key, algorithm in self.avb:
             args += [f"--avb_{part}_key", str(key), f"--avb_{part}_algorithm", algorithm]
         return args
+
+
+def payload_key_bits(zf, name, names):
+    """RSA size of the payload key of APEX `name` in the target-files, or None."""
+    for entry in sorted(names):
+        if os.path.basename(entry) == name and "/apex/" in "/" + entry:
+            pub = apex_public_key(zf.read(entry))
+            if pub and len(pub) >= 4:
+                return struct.unpack("!I", pub[:4])[0]
+    return None
 
 
 def make_plan(zf, store):
@@ -254,6 +258,13 @@ def make_plan(zf, store):
         if a.get("private_key") != "PRESIGNED":
             plan.extra_payload[name] = payload
             expect_payload = payload
+            # apex_utils signs a payload with the algorithm of its footer
+            # (SHA256_RSA<bits> of the key it was built with), and avbtool
+            # refuses a key of another size: the release payload key has the
+            # size of the build's one.
+            bits = payload_key_bits(zf, name, names)
+            if bits:
+                plan.payload_bits[base] = bits
             if a.get("public_key"):
                 plan.payload_test_keys.add(a["public_key"])
         cert = a.get("container_certificate", "")
@@ -611,7 +622,7 @@ def run(args):
     if plan.not_in_image:
         print("apps of the source tree that are not in the build (no release key needed): "
               + ", ".join(sorted(plan.not_in_image)))
-    created = keys.ensure_apex_keys(store, plan.apexes)
+    created = keys.ensure_apex_keys(store, plan.apexes, payload_bits=plan.payload_bits)
     for apex in created:
         print(f"new APEX keys in the store: {apex}")
     print(f"release keys: {len(plan.key_map)} certificate mappings, {len(plan.extra_apks)} APEXes, "

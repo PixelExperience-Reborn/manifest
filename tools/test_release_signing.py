@@ -43,7 +43,7 @@ class KeyStoreTest(unittest.TestCase):
     def test_release_keys_are_rsa_4096(self):
         self.assertEqual(keys.BITS, 4096)
         self.assertEqual(keys.init_store.__defaults__, (4096,))
-        self.assertEqual(keys.ensure_apex_keys.__defaults__, (4096,))
+        self.assertEqual(keys.ensure_apex_keys.__defaults__, (4096, None))
 
     def test_every_key_of_the_aosp_layout_is_created(self):
         names = {f.name for f in self.store.iterdir()}
@@ -140,6 +140,26 @@ class KeyStoreTest(unittest.TestCase):
             self.assertEqual(keys._distinguished_name("platform"),
                              ("platform", "PixelExperience-Reborn platform"))
 
+    def test_apex_payload_key_has_the_size_of_the_build_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp) / "keys"
+            shutil.copytree(self.store, store)
+            self.assertEqual(keys.ensure_apex_keys(store, ["com.android.small"], bits=4096,
+                                                   payload_bits={"com.android.small": 2048}),
+                             ["com.android.small"])
+            self.assertEqual(keys.rsa_modulus(store / "apex" / "com.android.small.pem").bit_length(), 2048)
+            cert = openssl("x509", "-in", str(store / "apex" / "com.android.small.x509.pem"), "-noout", "-text")
+            self.assertIn(b"(4096 bit)", cert)   # the container key keeps the size of the store
+            # Present with the right size: nothing to do; with another size: refused, never replaced.
+            self.assertEqual(keys.ensure_apex_keys(store, ["com.android.small"],
+                                                   payload_bits={"com.android.small": 2048}), [])
+            before = (store / "apex" / "com.android.small.pem").read_bytes()
+            with self.assertRaisesRegex(keys.KeyStoreError, "has 2048 bits.*SHA256_RSA4096"):
+                keys.ensure_apex_keys(store, ["com.android.small"], payload_bits={"com.android.small": 4096})
+            self.assertEqual((store / "apex" / "com.android.small.pem").read_bytes(), before)
+            with self.assertRaisesRegex(keys.KeyStoreError, "unsupported payload key size"):
+                keys.ensure_apex_keys(store, ["com.android.odd"], payload_bits={"com.android.odd": 1024})
+
     def test_avb_public_key_is_in_the_avbtool_format(self):
         n = keys.rsa_modulus(self.store / "avb.pem")
         blob = keys.avb_public_key(n)
@@ -160,7 +180,7 @@ class KeyStoreTest(unittest.TestCase):
         self.assertNotIn("--bits", (TOOLS / "pe_release_keys.py").read_text())
 
 
-def tf_zip(apkcerts, apexkeys="", misc=None, otakeys=f"{SEC}/testkey.x509.pem\n", extra=()):
+def tf_zip(apkcerts, apexkeys="", misc=None, otakeys=f"{SEC}/testkey.x509.pem\n", extra=(), files={}):
     misc = misc if misc is not None else {
         "avb_enable": "true", "ab_update": "true",
         "default_system_dev_certificate": f"{SEC}/testkey",
@@ -179,6 +199,8 @@ def tf_zip(apkcerts, apexkeys="", misc=None, otakeys=f"{SEC}/testkey.x509.pem\n"
         z.writestr("META/otakeys.txt", otakeys)
         for name in extra:
             z.writestr(name, "")
+        for name, data in files.items():
+            z.writestr(name, data)
     buf.seek(0)
     return zipfile.ZipFile(buf)
 
@@ -249,14 +271,21 @@ class PlanTest(unittest.TestCase):
         for _, key, algorithm in plan.avb:
             self.assertEqual((key, algorithm), ("/srv/keys/avb.pem", "SHA256_RSA4096"))
 
+    def test_payload_key_size_is_read_from_the_build(self):
+        apex = io.BytesIO()
+        with zipfile.ZipFile(apex, "w") as z:
+            z.writestr("apex_pubkey", keys.avb_public_key((1 << 2047) | 1))   # a 2048-bit modulus
+        plan = self.plan(files={"SYSTEM/apex/com.android.adbd.apex": apex.getvalue()})
+        self.assertEqual(plan.payload_bits, {"com.android.adbd": 2048})
+        self.assertEqual(self.plan().payload_bits, {})   # not in the package: the size of the store
+
     def test_arguments_of_sign_target_files_apks(self):
         args = self.plan().sign_args(self.store)
         self.assertEqual(args[:3], ["-o", "-d", "/srv/keys"])
         self.assertIn(f"{SEC}/platform=/srv/keys/platform", args)
         self.assertIn("com.android.adbd.apex=/srv/keys/apex/com.android.adbd", args)
         self.assertIn("--avb_vbmeta_system_key", args)
-        i = args.index("--avb_apex_extra_args")
-        self.assertEqual(args[i + 1], "--algorithm SHA256_RSA4096")
+        self.assertNotIn("--avb_apex_extra_args", args)
         # Every destination is a key of the store.
         for i, a in enumerate(args):
             if args[i - 1] in ("-k", "-e", "--extra_apex_payload_key"):
