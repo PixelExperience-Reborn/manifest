@@ -257,10 +257,19 @@ class PlanTest(unittest.TestCase):
                             extra=["SYSTEM_EXT/etc/selinux/userdebug_plat_sepolicy.cil"])
         self.assert_refused("debuggable boot ramdisk", extra=["BOOT/RAMDISK/force_debuggable"])
         self.assert_refused(r"Uicc\.apk: no release key for the AOSP certificate cts_uicc_2021",
-                            apkcerts=APKCERTS + apk("Uicc.apk", f"{SEC}/cts_uicc_2021"))
+                            apkcerts=APKCERTS + apk("Uicc.apk", f"{SEC}/cts_uicc_2021"),
+                            extra=["SYSTEM/app/Uicc/Uicc.apk"])
         self.assert_refused("OTA key", otakeys="vendor/x/ota.x509.pem\n")
         no_vbmeta = {k: v for k, v in base.items() if not k.startswith("avb_vbmeta_key")}
         self.assert_refused("vbmeta would keep its key", misc=no_vbmeta)
+
+    def test_app_outside_the_build_needs_no_release_key(self):
+        # The CTS carrier API tests are in META/apkcerts.txt of every build but
+        # never in the product: no key for the CTS test SIM's certificate.
+        plan = self.plan(apkcerts=APKCERTS + apk("CtsCarrierApiTestCases.apk", f"{SEC}/cts_uicc_2021"))
+        self.assertEqual(plan.not_in_image, ["CtsCarrierApiTestCases.apk (cts_uicc_2021)"])
+        self.assertNotIn(f"{SEC}/cts_uicc_2021", plan.key_map)
+        self.assertNotIn("CtsCarrierApiTestCases.apk", plan.apk_expect)
 
     def test_hashtree_flags_zero_are_accepted(self):
         misc = dict(line.split("=", 1) for line in tf_zip(APKCERTS).read("META/misc_info.txt").decode().splitlines())

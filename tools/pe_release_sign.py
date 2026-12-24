@@ -117,6 +117,7 @@ class Plan:
         self.source_test_certs = set()  # public test certificates of the source tree that get releasekey
         self.payload_test_keys = set()  # public payload keys of the source tree (avbpubkey files)
         self.ota_keys = []
+        self.not_in_image = []       # "<APK> (<certificate>)": listed in META/apkcerts.txt, not in the build
 
     def sign_args(self, store):
         args = ["-o", "-d", str(store)]
@@ -159,12 +160,23 @@ def make_plan(zf, store):
 
     devkey = misc.get("default_system_dev_certificate", DEFAULT_DEV_CERTIFICATE)
     devdir = os.path.dirname(devkey)
+    # META/apkcerts.txt lists every app module of the source tree, also the
+    # ones the product does not install: the CTS carrier API tests, signed with
+    # cts_uicc_2021 (the key of the CTS test SIM), are such apps. Like
+    # sign_target_files_apks, which checks only the APKs of the package, an
+    # app that is not in the package needs no release key; one that is in it
+    # and has no key is refused, and the check of the signed build refuses an
+    # APK still signed with any public test certificate of the tree.
+    in_image = {os.path.basename(n) for n in names if n.endswith(".apk")}
 
     def store_key_for(cert_noext, signed=None):
         if os.path.dirname(cert_noext) == devdir:
             base = os.path.basename(cert_noext)
             name = "releasekey" if base in ("testkey", "devkey") else base
             if name not in keys.APK_KEYS:
+                if signed and signed != "OTA key" and signed not in in_image:
+                    plan.not_in_image.append(f"{signed} ({base})")
+                    return None
                 what = f"{signed}: " if signed else ""
                 errors.append(f"{what}no release key for the AOSP certificate {base} (not in the key store layout)")
                 return None
@@ -561,6 +573,9 @@ def run(args):
     if errors:
         raise SignError("the build cannot be signed for release:\n  " + "\n  ".join(errors))
     print(f"PRESIGNED APKs and APEXes (they keep their own signature): {presigned}, none with a test key")
+    if plan.not_in_image:
+        print("apps of the source tree that are not in the build (no release key needed): "
+              + ", ".join(sorted(plan.not_in_image)))
     created = keys.ensure_apex_keys(store, plan.apexes)
     for apex in created:
         print(f"new APEX keys in the store: {apex}")
