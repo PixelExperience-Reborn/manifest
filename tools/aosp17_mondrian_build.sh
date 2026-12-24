@@ -8,6 +8,15 @@
 # STAGE=recovery: ... + `m recoveryimage` (the PE recovery and its modules)
 # STAGE=verify: no sync, no build: check the images of the last build in out/
 #               (AVB chain and hashtrees, boot and vendor_boot ramdisks)
+# STAGE=keys  : no sync, no build: create the release keys of the server once
+#               (tools/pe_release_keys.py; an existing key is never replaced)
+#
+# PE_SIGNING=release: the bacon stage signs the build with the release keys
+# of the server (tools/pe_release_sign.py: sign_target_files_apks, the OTA
+# package from the signed target-files, and a check of what was signed)
+# instead of leaving the AOSP test keys in it. The keys live next to the
+# source tree, outside it and outside every checkout, log and artifact:
+# PE_RELEASE_KEYS, by default <runner work dir>/.pe-release-keys.
 #
 # The source tree lives next to the runner work directories so that it
 # survives between jobs: the first sync downloads 100+ GB, later ones are
@@ -28,6 +37,9 @@ PE_RELEASE="${PE_RELEASE:-}"
 # job shows every compile error and the finished work stays in out/ for the
 # next job. Analysis errors (Soong, Kati) still stop the build at once.
 KEEP_GOING="${KEEP_GOING:-true}"
+# test: the AOSP test keys of the build (bacon makes the package as it is);
+# release: the release keys of the server, see above.
+PE_SIGNING="${PE_SIGNING:-test}"
 MANIFEST_URL="https://github.com/PixelExperience-Reborn/manifest"
 MANIFEST_BRANCH="${MANIFEST_BRANCH:?branch of this manifest repository}"
 MANIFEST_FILE="aosp17_pe_mondrian_build.xml"
@@ -43,14 +55,59 @@ MIN_FREE_GB=500
 : "${RUNNER_TEMP:?run inside GitHub Actions}"
 TREE="$(dirname "$RUNNER_WORKSPACE")/pe-aosp17-mondrian"
 LOGS="$RUNNER_TEMP/aosp17-logs"
+PE_RELEASE_KEYS="${PE_RELEASE_KEYS:-$(dirname "$RUNNER_WORKSPACE")/.pe-release-keys}"
 mkdir -p "$TREE/.bin" "$LOGS"
 summary() { echo "$*" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; }
 
-case "$STAGE" in graph|vendor|full|bacon|recovery|verify) ;; *) echo "::error::unknown STAGE $STAGE"; exit 2;; esac
+case "$STAGE" in graph|vendor|full|bacon|recovery|verify|keys) ;; *) echo "::error::unknown STAGE $STAGE"; exit 2;; esac
 case "$VARIANT" in user|userdebug|eng) ;; *) echo "::error::unknown VARIANT $VARIANT"; exit 2;; esac
+case "$PE_SIGNING" in test|release) ;; *) echo "::error::unknown PE_SIGNING $PE_SIGNING (test or release)"; exit 2;; esac
 [[ "$RELEASE" =~ ^[a-z0-9_]+$ ]] || { echo "::error::invalid RELEASE $RELEASE"; exit 2; }
 [[ -z "$PE_RELEASE" || "$PE_RELEASE" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] \
     || { echo "::error::invalid version '$PE_RELEASE': a release as 1.0, 1.1 or 1.0.1"; exit 2; }
+
+# The release keys stay outside the source tree, the checkouts of the job and
+# its logs: nothing of the build, repo sync or the log upload reaches them.
+release_keys_location_ok() {
+    local keys parent
+    case "$PE_RELEASE_KEYS" in /*) ;; *) echo "::error::PE_RELEASE_KEYS must be an absolute path"; return 1;; esac
+    keys="$(realpath -m "$PE_RELEASE_KEYS")"
+    for parent in "$TREE" "$RUNNER_WORKSPACE" "$RUNNER_TEMP" "${GITHUB_WORKSPACE:-$RUNNER_WORKSPACE}"; do
+        parent="$(realpath -m "$parent")"
+        if [[ "$keys" == "$parent" || "$keys" == "$parent"/* ]]; then
+            echo "::error::the release keys ($keys) must not be inside $parent"
+            return 1
+        fi
+    done
+}
+if [[ "$STAGE" == keys ]]; then
+    release_keys_location_ok
+    command -v openssl >/dev/null 2>&1 || { echo "::error::openssl is missing on the build server"; exit 1; }
+    status=0
+    python3 -I "$SCRIPT_DIR/pe_release_keys.py" init --keys "$PE_RELEASE_KEYS" 2>&1 | tee "$LOGS/keys.log" || status=$?
+    summary "### PixelExperience-Reborn — release keys of the build server"
+    summary ""
+    if ((status == 0)); then
+        summary "- [PASS] key store \`$PE_RELEASE_KEYS\` (only fingerprints are shown; the keys never leave the server)"
+        summary "- Back up this directory: a build signed with these keys can only be updated by a build signed with them."
+        summary ""
+        summary '```'
+        grep -E "^  " "$LOGS/keys.log" >> "${GITHUB_STEP_SUMMARY:-/dev/null}" || true
+        summary '```'
+    else
+        summary "- [FAIL] key store \`$PE_RELEASE_KEYS\`: $(grep -m1 '^error:' "$LOGS/keys.log" || true)"
+    fi
+    exit "$status"
+fi
+# A release build checks its keys before hours of sync and build.
+if [[ "$STAGE" == bacon && "$PE_SIGNING" == release ]]; then
+    release_keys_location_ok
+    command -v openssl >/dev/null 2>&1 || { echo "::error::openssl is missing on the build server"; exit 1; }
+    if ! python3 -I "$SCRIPT_DIR/pe_release_keys.py" check --keys "$PE_RELEASE_KEYS"; then
+        echo "::error::no complete release key store at $PE_RELEASE_KEYS: create it once with the keys stage, or restore it from its backup"
+        exit 1
+    fi
+fi
 
 # Host prerequisites (AOSP "Establishing a build environment" package set).
 missing=()
@@ -253,6 +310,13 @@ if ((status == 0)); then
           "Build number=$BUILD_NUMBER"
           "Build type=$(get_build_var TARGET_BUILD_VARIANT)"
           "Stage=$STAGE")
+    if [[ "$STAGE" == bacon ]]; then
+        if [[ "$PE_SIGNING" == release ]]; then
+            info+=("Signing=release keys of PixelExperience-Reborn")
+        else
+            info+=("Signing=AOSP test keys")
+        fi
+    fi
     # Leave out what the product does not define (pe_banner skips empty values).
     args=(); for item in "${info[@]}"; do if [[ -n "${item#*=}" ]]; then args+=(--info "$item"); fi; done
     banner --title "PixelExperience build started on ServerHive" "${args[@]}"
@@ -265,9 +329,66 @@ if ((status == 0)); then
         graph)  m nothing 2>&1 | tee "$LOGS/build.log" || status=$? ;;
         vendor) m "${make_args[@]}" vendorimage 2>&1 | tee "$LOGS/build.log" || status=$? ;;
         full)   m "${make_args[@]}" 2>&1 | tee "$LOGS/build.log" || status=$? ;;
-        bacon)  m "${make_args[@]}" bacon 2>&1 | tee "$LOGS/build.log" || status=$? ;;
+        bacon)
+            if [[ "$PE_SIGNING" == release ]]; then
+                # The signed package is made from the target-files package
+                # with the OTA tools (sign_release below), not by bacon,
+                # whose OTA package would carry the test keys.
+                m "${make_args[@]}" target-files-package otatools 2>&1 | tee "$LOGS/build.log" || status=$?
+            else
+                m "${make_args[@]}" bacon 2>&1 | tee "$LOGS/build.log" || status=$?
+            fi ;;
         recovery) m "${make_args[@]}" recoveryimage 2>&1 | tee "$LOGS/build.log" || status=$? ;;
     esac
+fi
+# Release signing: sign the target-files package, make the OTA package from
+# it with the release key, check both, then name it as bacon names its
+# package (vendor/aosp/tools/a17_bacon_package.py), from the version the
+# build wrote into the signed build.prop. Prints "PE package:" into build.log.
+sign_release() {
+    local product_out host_out tf work version ota item
+    product_out="$(get_build_var PRODUCT_OUT)"
+    host_out="$(realpath "$(get_build_var HOST_OUT)")"
+    tf="$product_out/obj/PACKAGING/target_files_intermediates/$TARGET_PRODUCT-target_files.zip"
+    if [[ ! -f "$tf" ]]; then
+        echo "::error::the build made no target-files package ($tf)"
+        return 1
+    fi
+    # signapk runs on the JDK of the tree (lunch puts it into PATH).
+    if ! command -v java >/dev/null 2>&1; then
+        PATH="$(ls -d "$TREE"/prebuilts/jdk/jdk*/linux-x86/bin | sort -V | tail -1):$PATH"
+    fi
+    work="$product_out/pe-release"
+    echo "::group::Release signing"
+    python3 -I "$SCRIPT_DIR/pe_release_sign.py" run --keys "$PE_RELEASE_KEYS" --target-files "$tf" \
+        --host-out "$host_out" --tree "$TREE" --work "$work" --log "$LOGS/signing-tools.log" \
+        2>&1 | tee "$LOGS/signing.log" || { echo "::endgroup::"; return 1; }
+    echo "::endgroup::"
+    version="$(sed -n 's/^PE version: //p' "$LOGS/signing.log" | tail -1)"
+    ota="$(sed -n 's/^signed OTA: //p' "$LOGS/signing.log" | tail -1)"
+    if [[ -z "$version" || ! -f "$ota" ]]; then
+        echo "::error::release signing gave no signed OTA package"
+        return 1
+    fi
+    local args=(--ota "$ota" --output "$product_out/$version.zip" --info "Version=$version")
+    for item in "${info[@]}"; do
+        case "$item" in Device=*|"Build type="*|Android=*|"Android security patch="*|"Vendor security patch="*|Edition=*|Maintainer=*|Signing=*)
+            args+=(--info "$item") ;;
+        esac
+    done
+    python3 vendor/aosp/tools/a17_bacon_package.py "${args[@]}" 2>&1 | tee -a "$LOGS/build.log" || return 1
+    rm -f "$ota"
+    if grep -q '^new APEX keys in the store: ' "$LOGS/signing.log"; then
+        summary "- New APEX keys were added to the release key store: back it up again."
+    fi
+}
+if ((status == 0)) && [[ "$STAGE" == bacon && "$PE_SIGNING" == release ]]; then
+    sign_release || status=$?
+    if ((status == 0)); then
+        for i in "${!info[@]}"; do
+            [[ "${info[$i]}" == Signing=* ]] && info[$i]="Signing=release keys of PixelExperience-Reborn (checked)"
+        done
+    fi
 fi
 elapsed=$((SECONDS - start))
 # With keep-going a failed job may hold many failed actions: list each one
