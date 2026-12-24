@@ -137,6 +137,13 @@ class Plan:
             args += ["-e", f"{name}={key}"]
         for name, key in sorted(self.extra_payload.items()):
             args += ["--extra_apex_payload_key", f"{name}={key}"]
+        if self.extra_payload:
+            # apex_utils signs a payload with the algorithm of its old footer,
+            # which must fit the size of the key: an APEX signed in the tree
+            # with a 2048-bit test key would refuse the 4096-bit release key.
+            # The extra args come after that --algorithm, and avbtool takes
+            # the last one: every payload gets the algorithm of the store's keys.
+            args += ["--avb_apex_extra_args", f"--algorithm SHA256_RSA{keys.BITS}"]
         for part, key, algorithm in self.avb:
             args += [f"--avb_{part}_key", str(key), f"--avb_{part}_algorithm", algorithm]
         return args

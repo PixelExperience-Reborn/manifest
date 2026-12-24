@@ -118,6 +118,28 @@ class KeyStoreTest(unittest.TestCase):
             with self.assertRaisesRegex(keys.KeyStoreError, "invalid APEX name"):
                 keys.ensure_apex_keys(store, ["../x"], bits=2048)
 
+    def test_apex_keys_of_long_names_fit_the_certificate_limits(self):
+        # openssl refuses an OU or a CN over 64 characters (RFC 5280 upper bounds).
+        medium = "com.android.hardware.biometrics.face.virtual"            # 44: name alone in the CN
+        long = "com.qualcomm.qti.example." + "x" * 60                      # 85: shortened with a hash
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp) / "keys"
+            shutil.copytree(self.store, store)
+            self.assertEqual(keys.ensure_apex_keys(store, [medium, long], bits=2048), sorted([medium, long]))
+            for name in (medium, long):
+                pem = store / "apex" / f"{name}.x509.pem"
+                subject = openssl("x509", "-in", str(pem), "-noout", "-subject", "-nameopt", "RFC2253").decode()
+                fields = dict(part.split("=", 1) for part in subject.strip().split("=", 1)[1].split(","))
+                self.assertEqual(fields["O"], "PixelExperience-Reborn")
+                self.assertLessEqual(len(fields["CN"]), 64)
+                self.assertLessEqual(len(fields["OU"]), 64)
+            self.assertEqual(keys._distinguished_name(medium), (medium, medium))
+            ou, cn = keys._distinguished_name(long)
+            self.assertEqual((len(ou), ou, cn), (64, cn, cn))
+            self.assertTrue(ou.startswith(long[:55] + "~"))
+            self.assertEqual(keys._distinguished_name("platform"),
+                             ("platform", "PixelExperience-Reborn platform"))
+
     def test_avb_public_key_is_in_the_avbtool_format(self):
         n = keys.rsa_modulus(self.store / "avb.pem")
         blob = keys.avb_public_key(n)
@@ -233,6 +255,8 @@ class PlanTest(unittest.TestCase):
         self.assertIn(f"{SEC}/platform=/srv/keys/platform", args)
         self.assertIn("com.android.adbd.apex=/srv/keys/apex/com.android.adbd", args)
         self.assertIn("--avb_vbmeta_system_key", args)
+        i = args.index("--avb_apex_extra_args")
+        self.assertEqual(args[i + 1], "--algorithm SHA256_RSA4096")
         # Every destination is a key of the store.
         for i, a in enumerate(args):
             if args[i - 1] in ("-k", "-e", "--extra_apex_payload_key"):

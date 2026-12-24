@@ -130,8 +130,28 @@ def _apex_key_files(store, apex):
     return d / f"{apex}.pk8", d / f"{apex}.x509.pem", d / f"{apex}.pem"
 
 
+# X.520 upper bounds (RFC 5280): openssl refuses a longer OU or CN.
+DN_MAX = 64
+
+
+def _dn_name(text):
+    """text, or a shortened form of it with a hash, of at most DN_MAX characters."""
+    if len(text) <= DN_MAX:
+        return text
+    return text[:DN_MAX - 9] + "~" + hashlib.sha256(text.encode()).hexdigest()[:8]
+
+
+def _distinguished_name(name):
+    """(OU, CN) of a key's certificate: the key's name, with the organization in
+    the CN while it fits (the APK keys and most APEX keys); an APEX with a long
+    name gets its name alone, shortened with a hash past 64 characters."""
+    cn = f"{ORGANIZATION} {name}"
+    return _dn_name(name), cn if len(cn) <= DN_MAX else _dn_name(name)
+
+
 def _subject(name):
-    return f"/O={ORGANIZATION}/OU={name}/CN={ORGANIZATION} {name}"
+    ou, cn = _distinguished_name(name)
+    return f"/O={ORGANIZATION}/OU={ou}/CN={cn}"
 
 
 def _new_rsa_key(tmp, bits):
@@ -145,9 +165,10 @@ def _config(tmp, name):
     # A config of our own, so the certificate does not depend on the
     # server's openssl.cnf; the extensions of make_key's certificates.
     cfg = Path(tmp) / "req.cnf"
+    ou, cn = _distinguished_name(name)
     cfg.write_text(
         "[req]\nprompt = no\ndistinguished_name = dn\nx509_extensions = ext\n"
-        f"[dn]\nO = {ORGANIZATION}\nOU = {name}\nCN = {ORGANIZATION} {name}\n"
+        f"[dn]\nO = {ORGANIZATION}\nOU = {ou}\nCN = {cn}\n"
         "[ext]\nbasicConstraints = critical,CA:TRUE\nsubjectKeyIdentifier = hash\n"
         "authorityKeyIdentifier = keyid:always\n")
     return cfg
