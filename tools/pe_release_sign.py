@@ -105,6 +105,13 @@ def read_text(zf, name, default=None):
         return default
 
 
+def apex_file_key(name):
+    """The META/apexkeys.txt name of an APEX file, as GetApexFilename of
+    sign_target_files_apks: a compressed APEX (.capex) is listed as .apex."""
+    name = os.path.basename(name)
+    return name[:-len(".capex")] + ".apex" if name.endswith(".capex") else name
+
+
 def apex_base(name):
     for ext in (".capex", ".apex"):
         if name.endswith(ext):
@@ -146,7 +153,8 @@ class Plan:
 def payload_key_bits(zf, name, names):
     """RSA size of the payload key of APEX `name` in the target-files, or None."""
     for entry in sorted(names):
-        if os.path.basename(entry) == name and "/apex/" in "/" + entry:
+        if (entry.endswith((".apex", ".capex")) and "/apex/" in "/" + entry
+                and apex_file_key(entry) == apex_file_key(name)):
             pub = apex_public_key(zf.read(entry))
             if pub and len(pub) >= 4:
                 return struct.unpack("!I", pub[:4])[0]
@@ -248,7 +256,7 @@ def make_plan(zf, store):
             continue
         name = a["name"]
         if a.get("container_certificate") == "PRESIGNED":
-            plan.apex_expect[name] = None
+            plan.apex_expect[apex_file_key(name)] = None
             continue
         base = apex_base(name)
         plan.apexes.add(base)
@@ -270,7 +278,7 @@ def make_plan(zf, store):
         cert = a.get("container_certificate", "")
         if cert.endswith(CERT_SUFFIX):
             plan.source_test_certs.add(cert[:-len(CERT_SUFFIX)])
-        plan.apex_expect[name] = (container, expect_payload)
+        plan.apex_expect[apex_file_key(name)] = (container, expect_payload)
 
     avb_key = store / keys.AVB_KEY
     for k in sorted(misc):
@@ -355,6 +363,26 @@ def signer_certificate(data):
     return keys.pem_to_der(pem, "CERTIFICATE")
 
 
+def apex_pubkey(data):
+    """The apex_pubkey entry of an APEX (or a compressed APEX's copy of it), or None."""
+    with zipfile.ZipFile(io.BytesIO(data)) as apex:
+        return apex.read("apex_pubkey") if "apex_pubkey" in apex.namelist() else None
+
+
+def apex_layers(name, data, errors):
+    """The APEX, and for a compressed one also the APEX inside it, both signed by
+    apex_utils.SignCompressedApex with the container key: (what, bytes, outer)."""
+    if not name.endswith(".capex"):
+        return [(name, data, False)]
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as capex:
+            inner = capex.read("original_apex")
+    except (KeyError, zipfile.BadZipFile) as e:
+        errors.append(f"{name}: no original_apex in the compressed APEX ({e})")
+        return [(name, data, True)]
+    return [(name, data, True), (f"{name}!original_apex", inner, False)]
+
+
 def apex_public_key(data):
     """The payload public key of an APEX, or of the APEX inside a compressed one."""
     with zipfile.ZipFile(io.BytesIO(data)) as apex:
@@ -403,7 +431,7 @@ def check_presigned(zf, plan, tree):
         base = os.path.basename(name)
         if name.endswith(".apk") and plan.apk_expect.get(base, "") is None:
             pass
-        elif name.endswith((".apex", ".capex")) and plan.apex_expect.get(base, "") is None:
+        elif name.endswith((".apex", ".capex")) and plan.apex_expect.get(apex_file_key(base), "") is None:
             pass
         else:
             continue
@@ -472,7 +500,7 @@ def verify(signed_tf, ota, store, plan, host_out, tree):
                 else:
                     signed_by[Path(expect).name] = signed_by.get(Path(expect).name, 0) + 1
             elif name.endswith((".apex", ".capex")):
-                expect = plan.apex_expect.get(base, "missing")
+                expect = plan.apex_expect.get(apex_file_key(base), "missing")
                 if expect is None and plan.cts_shim and name == plan.cts_shim[0]:
                     if keys.sha256_hex(zf.read(name)) != plan.cts_shim[1]:
                         errors.append(f"{name}: no longer the CTS shim APEX of AOSP")
@@ -485,23 +513,24 @@ def verify(signed_tf, ota, store, plan, host_out, tree):
                     errors.append(f"{name}: not in META/apexkeys.txt")
                     continue
                 container, payload = expect
-                data = zf.read(name)
-                try:
-                    actual = keys.sha256_hex(signer_certificate(data))
-                except READ_ERRORS as e:
-                    errors.append(f"{name}: cannot read its container signature ({e})")
-                    continue
-                if actual != fingerprint_of(container):
-                    errors.append(f"{name}: container not signed with its release key")
-                if payload:
-                    pub = apex_public_key(data)
-                    if pub is None:
-                        errors.append(f"{name}: no apex_pubkey")
+                for what, data, outer in apex_layers(name, zf.read(name), errors):
+                    try:
+                        actual = keys.sha256_hex(signer_certificate(data))
+                    except READ_ERRORS as e:
+                        errors.append(f"{what}: cannot read its container signature ({e})")
                         continue
-                    if pub in forbidden_payload:
-                        errors.append(f"{name}: payload still signed with its public test key")
+                    if actual != fingerprint_of(container):
+                        errors.append(f"{what}: container not signed with its release key")
+                    if not payload:
+                        continue
+                    pub = apex_pubkey(data)
+                    if pub is None:
+                        if not outer:   # a compressed APEX may carry no copy of the key
+                            errors.append(f"{what}: no apex_pubkey")
+                    elif pub in forbidden_payload:
+                        errors.append(f"{what}: payload still signed with its public test key")
                     elif pub != keys.avb_public_key_of(payload):
-                        errors.append(f"{name}: payload key is not its release key")
+                        errors.append(f"{what}: payload key is not its release key")
                 signed_by["APEX (own keys)"] = signed_by.get("APEX (own keys)", 0) + 1
 
         otacerts = [n for n in names if n.endswith("/otacerts.zip")]
@@ -513,9 +542,12 @@ def verify(signed_tf, ota, store, plan, host_out, tree):
                               for n in certs.namelist())
             if shas != [release_sha]:
                 errors.append(f"{name}: OTA certificates are not exactly the release key")
+        if "SYSTEM/etc/security/otacerts.zip" not in names:
+            errors.append("no SYSTEM/etc/security/otacerts.zip (the keys of update_engine and of recovery)")
+        # update_engine verifies payloads with otacerts.zip; sign_target_files_apks
+        # no longer writes update-payload-key.pub.pem (b/116660991). A stale one
+        # left in the build must not hold another key.
         payload_keys = [n for n in names if n.endswith("update_engine/update-payload-key.pub.pem")]
-        if not payload_keys:
-            errors.append("no update-payload-key.pub.pem in the signed build")
         for name in payload_keys:
             if keys.pem_to_der(zf.read(name).decode(), "PUBLIC KEY") != release_spki:
                 errors.append(f"{name}: update_engine key is not the release key")

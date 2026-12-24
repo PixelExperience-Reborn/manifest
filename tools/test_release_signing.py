@@ -278,6 +278,12 @@ class PlanTest(unittest.TestCase):
         plan = self.plan(files={"SYSTEM/apex/com.android.adbd.apex": apex.getvalue()})
         self.assertEqual(plan.payload_bits, {"com.android.adbd": 2048})
         self.assertEqual(self.plan().payload_bits, {})   # not in the package: the size of the store
+        capex = io.BytesIO()
+        with zipfile.ZipFile(capex, "w") as z:          # compressed: the key is in original_apex
+            z.writestr("original_apex", apex.getvalue())
+        plan = self.plan(files={"SYSTEM/apex/com.android.adbd.capex": capex.getvalue()})
+        self.assertEqual(plan.payload_bits, {"com.android.adbd": 2048})
+        self.assertEqual(plan.apex_expect["com.android.adbd.apex"][0], plan.extra_apks["com.android.adbd.apex"])
 
     def test_arguments_of_sign_target_files_apks(self):
         args = self.plan().sign_args(self.store)
@@ -410,7 +416,7 @@ class VerifyTest(unittest.TestCase):
         root = Path(cls.tmp.name)
         cls.store = root / "keys"
         keys.init_store(cls.store, bits=2048)
-        keys.ensure_apex_keys(cls.store, ["com.android.adbd"], bits=2048)
+        keys.ensure_apex_keys(cls.store, ["com.android.adbd", "com.android.other"], bits=2048)
         cls.tree = root / "tree"
         sec = cls.tree / SEC
         sec.mkdir(parents=True)
@@ -448,18 +454,24 @@ Descriptors:
         apexkeys = APEXKEYS.splitlines()[0] + "\n"
         return sign.make_plan(tf_zip(apkcerts, apexkeys), self.store)
 
-    def build(self, root, settings_cert=None, tags="release-keys", otacert="releasekey"):
+    def build(self, root, settings_cert=None, tags="release-keys", otacert="releasekey",
+              compressed=False, inner_payload="com.android.adbd", update_engine_key=None):
         store = self.store
         cert = lambda name: keys.cert_der(store / f"{name}.x509.pem")
         tf, ota = Path(root) / "signed.zip", Path(root) / "ota.zip"
         release_pem = (store / f"{otacert}.x509.pem").read_text()
-        spki = keys.cert_public_key_der(store / "releasekey.x509.pem")
+        container = {sign.APK_SIGNATURE_SCHEME_V3: scheme_block(keys.cert_der(store / "apex" / "com.android.adbd.x509.pem"))}
         apex = io.BytesIO()
         with zipfile.ZipFile(apex, "w") as z:
-            z.writestr("apex_pubkey", keys.avb_public_key_of(store / "apex" / "com.android.adbd.pem"))
-        apex_data = signed_apk_from(apex.getvalue(),
-                                    {sign.APK_SIGNATURE_SCHEME_V3:
-                                     scheme_block(keys.cert_der(store / "apex" / "com.android.adbd.x509.pem"))})
+            z.writestr("apex_pubkey", keys.avb_public_key_of(store / "apex" / f"{inner_payload}.pem"))
+        apex_data = signed_apk_from(apex.getvalue(), container)
+        apex_name = "SYSTEM/apex/com.android.adbd.apex"
+        if compressed:   # apex_compression_tool output, signed again with the container key
+            capex = io.BytesIO()
+            with zipfile.ZipFile(capex, "w") as z:
+                z.writestr("original_apex", apex_data)
+            apex_data = signed_apk_from(capex.getvalue(), container)
+            apex_name = "SYSTEM/apex/com.android.adbd.capex"
         certs = io.BytesIO()
         with zipfile.ZipFile(certs, "w") as z:
             z.writestr("releasekey.x509.pem", release_pem)
@@ -468,11 +480,13 @@ Descriptors:
                        signed_apk({sign.APK_SIGNATURE_SCHEME_V3: scheme_block(settings_cert or cert("platform"))}))
             z.writestr("PRODUCT/app/Chrome/Chrome.apk",
                        signed_apk({sign.APK_SIGNATURE_SCHEME_V2: scheme_block(b"google")}))
-            z.writestr("SYSTEM/apex/com.android.adbd.apex", apex_data)
+            z.writestr(apex_name, apex_data)
             z.writestr("SYSTEM/etc/security/otacerts.zip", certs.getvalue())
-            z.writestr("SYSTEM/etc/update_engine/update-payload-key.pub.pem",
-                       "-----BEGIN PUBLIC KEY-----\n" + __import__("base64").encodebytes(spki).decode()
-                       + "-----END PUBLIC KEY-----\n")
+            if update_engine_key:   # no longer written by sign_target_files_apks (b/116660991)
+                spki = keys.cert_public_key_der(store / f"{update_engine_key}.x509.pem")
+                z.writestr("SYSTEM/etc/update_engine/update-payload-key.pub.pem",
+                           "-----BEGIN PUBLIC KEY-----\n" + __import__("base64").encodebytes(spki).decode()
+                           + "-----END PUBLIC KEY-----\n")
             z.writestr("SYSTEM/build.prop",
                        f"ro.build.tags={tags}\nro.system.build.fingerprint=PE/mondrian/mondrian:17/CP2A/1:userdebug/{tags}\n"
                        "org.pixelexperience.version.display=PixelExperience-Reborn-v1.0_mondrian-17.0-x\n")
@@ -489,6 +503,19 @@ Descriptors:
         with tempfile.TemporaryDirectory() as root:
             tf, ota = self.build(root, **kw)
             return sign.verify(tf, ota, self.store, self.plan(), self.host, self.tree)
+
+    def test_compressed_apex_is_checked_with_its_apex_inside(self):
+        # apexkeys.txt lists com.android.adbd.apex; the build holds com.android.adbd.capex.
+        errors, report, _ = self.verify(compressed=True)
+        self.assertEqual(errors, [])
+        self.assertEqual(report["signed"]["APEX (own keys)"], 1)
+        errors, _, _ = self.verify(compressed=True, inner_payload="com.android.other")
+        self.assertEqual(errors, ["SYSTEM/apex/com.android.adbd.capex!original_apex: payload key is not its release key"])
+
+    def test_update_engine_key_file_is_optional_but_must_be_the_release_key(self):
+        self.assertEqual(self.verify(update_engine_key="releasekey")[0], [])
+        errors = self.verify(update_engine_key="platform")[0]
+        self.assertEqual(errors, ["SYSTEM/etc/update_engine/update-payload-key.pub.pem: update_engine key is not the release key"])
 
     def test_correctly_signed_build_passes(self):
         errors, report, version = self.verify()
