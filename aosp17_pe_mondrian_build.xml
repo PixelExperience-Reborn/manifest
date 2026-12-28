@@ -146,8 +146,8 @@
   <project path="vendor/aosp"
            name="vendor_aosp"
            remote="reborn-mondrian"
-           revision="107f816363359064aefaf1ec5eef7fc1734c6cc9"
-           upstream="refs/heads/bringup/a17-mondrian-settings-search-20261224" />
+           revision="5ad40307b2912a3d001b0c56b8cfaff73f3fc709"
+           upstream="refs/heads/bringup/a17-mondrian-soundpicker-20261228" />
 
   <!-- Kernel sources of the prebuilt release in device/xiaomi/mondrian-kernel
        (see its provenance.json): kernel 2efda4c, external modules 0cb1349,
@@ -294,7 +294,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="2a7deae357811f9bddd31ec1c39ec35d972ae0ab" upstream="refs/heads/bringup/a17-mondrian-pureblack-preview-20261224" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="383efe2bca3709c0a65fe761c3aeca80c29306c2" upstream="refs/heads/bringup/a17-mondrian-pureblack-shade-20261228" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="4b9385b8f4436ff1448836b5f4f1c52478063dc2" upstream="refs/heads/bringup/a17-mondrian-ringtone-title-20261228" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
