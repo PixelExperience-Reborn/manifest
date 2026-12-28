@@ -81,8 +81,8 @@
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="bd1032fecc4ae9457d2792b2c5aae634bb156c51"
-           upstream="refs/heads/bringup/a17-mondrian-sepolicy-20261222"
+           revision="d1fc4635a3ea5aa8f77984b651f43266ae0055ff"
+           upstream="refs/heads/bringup/a17-mondrian-volte-icon-20261228"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -210,7 +210,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="5072763dccd337da3057c6ffc69d5485c9291cae" upstream="refs/heads/bringup/a17-mondrian-volte-icon-20261228" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="a97f42029458c26997dab4773c39bbb38ef0e2b8" upstream="refs/heads/bringup/a17-mondrian-volte-icon-20261228" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
@@ -294,7 +294,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="2a7deae357811f9bddd31ec1c39ec35d972ae0ab" upstream="refs/heads/bringup/a17-mondrian-pureblack-preview-20261224" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="a19499c318dca31c4a61310a47c262e81344e233" upstream="refs/heads/bringup/a17-mondrian-volte-icon-20261228" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="17da018315a3d8e59df3f0d3acc4a86a9481303e" upstream="refs/heads/bringup/a17-mondrian-volte-icon-20261228" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
