@@ -191,8 +191,10 @@
   <project path="bionic" name="bionic" remote="reborn-mondrian" revision="6675ddd1661f5204ab56fca57a27f1f70222f3f9" upstream="refs/heads/bringup/a17-mondrian-spawn-cloexec-asb-20261202" groups="pdk" />
   <remove-project name="frameworks_av" />
   <!-- frameworks/av: also MediaProfiles parses the timelapse8kuhd quality of the stock
-       media_profiles_cape.xml (4K/8K camcorder profiles of mondrian). -->
-  <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="dc1c8a67484b7701346daf40df6f88f640e96153" upstream="refs/heads/bringup/a17-mondrian-camcorder-20261222" groups="pdk,sysui-studio" />
+       media_profiles_cape.xml (4K/8K camcorder profiles of mondrian), and CCodecBufferChannel
+       wakes the Qualcomm decoders after a pause longer than 10 s (dummy work of QSSI), so the
+       video no longer stays on the paused frame. -->
+  <project path="frameworks/av" name="frameworks_av" remote="reborn-mondrian" revision="97db27356a576c1f3d201b91bc459a67ba62d8a2" upstream="refs/heads/bringup/a17-mondrian-codec2-resume-20261228" groups="pdk,sysui-studio" />
   <remove-project name="frameworks_native" />
   <project path="frameworks/native" name="frameworks_native" remote="reborn-mondrian" revision="103f63ef0aea9506b8475fc889b7daf0bfc8c3e1" upstream="refs/heads/bringup/a17-mondrian-vibratorfeature-20261222" groups="pdk,sysui-studio" />
   <remove-project name="hardware_interfaces" />
