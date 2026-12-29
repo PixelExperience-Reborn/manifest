@@ -75,8 +75,8 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="e7aa9824c6df47c1bf53767ae579cb15b03a10ec"
-           upstream="refs/heads/bringup/a17-mondrian-wakeup-labels-20261229"
+           revision="8aa991076f5d13074c5a99d111e407067fb34238"
+           upstream="refs/heads/bringup/a17-mondrian-screen-off-unlock-20261229"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
@@ -295,7 +295,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="ccfd468bf51216ff96496f9d37020d1bc20e0695" upstream="refs/heads/bringup/a17-mondrian-preview-shade-20261229" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="76a9370a58d231fad2c2a392c462f29b0443dec6" upstream="refs/heads/bringup/a17-mondrian-screenshot-sound-20261229" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="98a74b955ec7310565eadc215e7c2361777f0946" upstream="refs/heads/bringup/a17-mondrian-screen-off-unlock-20261229" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
