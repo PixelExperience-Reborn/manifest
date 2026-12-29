@@ -286,14 +286,14 @@
        device tilts, and the 5 x 4 app grid; the clock has the same size and
        place on every grid and in the grid previews. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="89b23a5dbf3a1628f46412b22afbfa1c9f4cf9b8" upstream="refs/heads/bringup/a17-mondrian-live-tile-orphan-20261229" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="a1f5eb3dbdec3400e7d183561a3dfcc30a1fae89" upstream="refs/heads/bringup/a17-mondrian-clock-resize-20261229" groups="pdk-fs,sysui-studio" />
   <!-- ThemePicker of AOSP 17 ("Wallpaper & style"): a custom color is
        applied with its full palette in every style (the seed-only preset left
        the wallpaper palette in place), the custom color can be deleted, and
        the color previews of the shade and the widget picker show localized
        text and the tile states in the previewed colors. -->
   <remove-project name="platform/packages/apps/ThemePicker" />
-  <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="dcaad9c4853537f98d885ec31a857839f9a24e39" upstream="refs/heads/bringup/a17-mondrian-preview-surface-20261229" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="ccfd468bf51216ff96496f9d37020d1bc20e0695" upstream="refs/heads/bringup/a17-mondrian-preview-shade-20261229" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="93cdeba211d05f24cfb5f4f3abd2a5e1666c930b" upstream="refs/heads/bringup/a17-mondrian-black-glass-20261229" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
