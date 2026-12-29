@@ -285,14 +285,14 @@
        Recents that stays in the orientation of the home screen when the
        device tilts, and the 5 x 4 app grid. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="ff3a2a3c854a3f8ac4eb2880621a463ef1cbc453" upstream="refs/heads/bringup/a17-mondrian-grid-5x4-20261228" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="3c581857159c4e9ac2b3de22efb8be49fa288026" upstream="refs/heads/bringup/a17-mondrian-clock-grid-20261229" groups="pdk-fs,sysui-studio" />
   <!-- ThemePicker of AOSP 17 ("Wallpaper & style"): a custom color is
        applied with its full palette in every style (the seed-only preset left
        the wallpaper palette in place), the custom color can be deleted, and
        the color previews of the shade and the widget picker show localized
        text and the tile states in the previewed colors. -->
   <remove-project name="platform/packages/apps/ThemePicker" />
-  <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="2a7deae357811f9bddd31ec1c39ec35d972ae0ab" upstream="refs/heads/bringup/a17-mondrian-pureblack-preview-20261224" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="e454c97eec229120de4337fe62539693af3ed19b" upstream="refs/heads/bringup/a17-mondrian-preview-corners-20261229" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="4e313549a9a5e0ccc533a8c4a2c356c944e36a23" upstream="refs/heads/bringup/a17-mondrian-status-icons-20261229" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
