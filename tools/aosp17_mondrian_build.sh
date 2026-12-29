@@ -259,6 +259,11 @@ export CUSTOM_BUILD_TYPE=OFFICIAL
 # the old build). A UTC time stamp, once per build; the caller's BUILD_NUMBER
 # is kept.
 export BUILD_NUMBER="${BUILD_NUMBER:-$(date -u +%Y%m%d.%H%M%S)}"
+# ro.build.user and ro.build.host of every partition's build.prop. Soong's
+# defaults are the account and the host name of the build server, which do not
+# belong in a released build.
+export BUILD_USERNAME=reborn
+export BUILD_HOSTNAME=pixelexperience
 # The release of this build: Settings shows it, as v1.0, next to the build type
 # on the Android version screen. Without one, the default of vendor/aosp.
 if [[ -n "$PE_RELEASE" ]]; then
