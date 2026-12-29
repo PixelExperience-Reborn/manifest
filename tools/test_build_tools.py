@@ -202,15 +202,13 @@ class CameraAppPinTest(unittest.TestCase):
         import xml.etree.ElementTree as ET
         root = ET.parse(TOOLS.parent / "aosp17_pe_mondrian_build.xml").getroot()
         project = next(e for e in root.iter("project") if e.get("path") == "frameworks/base")
-        # The REVIEW and CTA redirects of the stock camera (0f0b649d, 78bc4c1e) are not in the build:
-        # 3c26661e is e7b066c8 plus the A18-style UI work (hearing card, home time, status bar,
-        # pause point, rules, colour notification icons, media card third row), none of which
-        # carries them; 9232bfa5 adds to it the media pills, one player at a time, the
-        # vibratorfeature connection and session actions for older media apps; e9f07afb lets
-        # the native vibrator providers find vibratorfeature too; 581de156 adds pocket mode and
-        # the face down detection switch; d6f7545a restarts background apps when the screen
-        # resolution changes.
-        self.assertEqual(project.get("revision"), "fca80ad96d7dbb847ebfebb3aae9d0a1cbabf6b0")
+        # The REVIEW and CTA redirects of the stock camera (0f0b649d, 78bc4c1e) are only on their
+        # own two branches; miuicamera/patches of the device tree does the same in the camera app
+        # that is shipped now. Any later branch may be pinned, not these.
+        self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
+        self.assertRegex(project.get("upstream"), r"^refs/heads/bringup/a17-")
+        self.assertNotRegex(project.get("upstream"), r"camera-review|miuicamera-cta")
+        self.assertFalse(project.get("revision").startswith(("0f0b649d", "78bc4c1e")))
 
     def test_no_camera_app_source_project(self):
         import xml.etree.ElementTree as ET
@@ -254,7 +252,9 @@ class CameraAppPinTest(unittest.TestCase):
         self.assertEqual(project.get("name"), "vendor_qcom_opensource_power")
         self.assertEqual(project.get("remote"), "reborn-mondrian")
         self.assertRegex(project.get("revision"), r"^[0-9a-f]{40}$")
-        self.assertRegex(project.get("upstream"), r"^refs/heads/port/a17-power-aidl-v4-adpf-")
+        # The thermal scene branch is the ADPF branch (407c136) plus one commit.
+        self.assertRegex(project.get("upstream"),
+                         r"^refs/heads/port/a17-power-(aidl-v4-adpf|thermal-scene)-")
 
     def test_qualcomm_vibrator_is_the_mondrian_review_branch(self):
         import xml.etree.ElementTree as ET
