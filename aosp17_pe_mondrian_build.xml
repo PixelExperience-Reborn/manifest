@@ -75,13 +75,13 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="16ca8e980189decbecfdcb8f546f7bd09765c3fd"
+           revision="85445cde1a2a38eaa5a9081135905093c0fa81c7"
            upstream="refs/heads/bringup/a17-mondrian-clean-props-20261229"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="bd89c2293161da9210c2f96a65bc1d565b34ec71"
+           revision="f127ed3c27c24d2ca1aded1dafbc70456b320f3e"
            upstream="refs/heads/bringup/a17-mondrian-clean-props-20261229"
            groups="device,mondrian" />
 
