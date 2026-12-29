@@ -283,9 +283,10 @@
        tray of the search bar, Recents that always finishes the live tile
        when it is left, so no app stays on top of the home screen, and
        Recents that stays in the orientation of the home screen when the
-       device tilts, and the 5 x 4 app grid. -->
+       device tilts, and the 5 x 4 app grid; the clock has the same size and
+       place on every grid and in the grid previews. -->
   <remove-project name="platform/packages/apps/Launcher3" />
-  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="3c581857159c4e9ac2b3de22efb8be49fa288026" upstream="refs/heads/bringup/a17-mondrian-clock-grid-20261229" groups="pdk-fs,sysui-studio" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" remote="reborn-mondrian" revision="60f33c7f2637b7e53bb1555520136bbf54ac73e7" upstream="refs/heads/bringup/a17-mondrian-clock-fixed-20261229" groups="pdk-fs,sysui-studio" />
   <!-- ThemePicker of AOSP 17 ("Wallpaper & style"): a custom color is
        applied with its full palette in every style (the seed-only preset left
        the wallpaper palette in place), the custom color can be deleted, and
