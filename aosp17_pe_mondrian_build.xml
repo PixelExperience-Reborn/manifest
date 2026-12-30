@@ -295,6 +295,10 @@
        text and the tile states in the previewed colors. -->
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="ccfd468bf51216ff96496f9d37020d1bc20e0695" upstream="refs/heads/bringup/a17-mondrian-preview-shade-20261229" groups="pdk-fs,sysui-studio" />
+  <!-- SettingsIntelligence (the search of Settings): the index is rebuilt after an
+       update by the build number, as the fingerprint is the same for every build. -->
+  <remove-project name="platform/packages/apps/SettingsIntelligence" />
+  <project path="packages/apps/SettingsIntelligence" name="packages_apps_SettingsIntelligence" remote="reborn-mondrian" revision="5de9e6c04f970d850138e453ff4445b7aa37f7ca" upstream="refs/heads/bringup/a17-mondrian-search-index-20261230" groups="pdk-fs" />
   <remove-project name="frameworks_base" />
   <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="c06b589fec6b7d72525b0d88d9d2c653845391c9" upstream="refs/heads/bringup/a17-mondrian-battery-icon-20261230" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
