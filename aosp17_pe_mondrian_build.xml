@@ -296,7 +296,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="ccfd468bf51216ff96496f9d37020d1bc20e0695" upstream="refs/heads/bringup/a17-mondrian-preview-shade-20261229" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="b0c4d086287d4dd7de4322ad9ef3385e151b2b33" upstream="refs/heads/bringup/a17-mondrian-pocket-mode-20261230" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="35510aafbd9b177eb3d1d9971352e8f5cfee3ded" upstream="refs/heads/bringup/a17-mondrian-status-bar-rate-20261230" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
