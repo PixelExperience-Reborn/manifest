@@ -211,7 +211,7 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="d45e192e2f1d4cc2da3e0ce38ec10a7fd1c67285" upstream="refs/heads/bringup/a17-mondrian-fingerprint-help-20261230" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="eeeec52b7e1195355c39b96c56d9b36ffcff37be" upstream="refs/heads/bringup/a17-mondrian-refresh-rate-page-20261230" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
