@@ -300,7 +300,7 @@
   <remove-project name="platform/packages/apps/SettingsIntelligence" />
   <project path="packages/apps/SettingsIntelligence" name="packages_apps_SettingsIntelligence" remote="reborn-mondrian" revision="5de9e6c04f970d850138e453ff4445b7aa37f7ca" upstream="refs/heads/bringup/a17-mondrian-search-index-20261230" groups="pdk-fs" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="22f437390a0011669cebe361ed02379d4050be4c" upstream="refs/heads/bringup/a17-mondrian-black-theme-20261230" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="0c98819413f9242b06f820ff8c9e0bae4bb43538" upstream="refs/heads/bringup/a17-mondrian-black-theme-20261230" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
