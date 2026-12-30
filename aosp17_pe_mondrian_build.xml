@@ -75,14 +75,14 @@
   <project path="device/xiaomi/mondrian"
            name="android_device_xiaomi_mondrian"
            remote="reborn-mondrian"
-           revision="88a1032c4168688a7972f2ab2bd7b6d968c4b100"
-           upstream="refs/heads/bringup/a17-mondrian-dolby-sliders-20261230"
+           revision="79ec9324608de8cfd31775a13512129d15b47451"
+           upstream="refs/heads/bringup/a17-mondrian-build-fingerprint-20261230"
            groups="device,mondrian" />
   <project path="device/xiaomi/sm8450-common"
            name="android_device_xiaomi_sm8450-common"
            remote="reborn-mondrian"
-           revision="c4d9692aa56fdf2da34c077ae37842058d0a3574"
-           upstream="refs/heads/bringup/a17-mondrian-wired-headset-20261230"
+           revision="60ec308cd0a4bdf6b8de453afbb09f28ee134093"
+           upstream="refs/heads/bringup/a17-mondrian-user-build-20261230"
            groups="device,mondrian" />
 
   <!-- Build rules of the stock OS3.0.8.0 proprietary files. The files
@@ -211,11 +211,11 @@
   <remove-project name="system_core" />
   <project path="system/core" name="system_core" remote="reborn-mondrian" revision="3a9a2543d8f34f454424a7e3894e6615ea09753f" upstream="refs/heads/bringup/a17-asb-2026-09-20261126" groups="pdk" />
   <remove-project name="platform/packages/apps/Settings" />
-  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="eeeec52b7e1195355c39b96c56d9b36ffcff37be" upstream="refs/heads/bringup/a17-mondrian-refresh-rate-page-20261230" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="reborn-mondrian" revision="b9e318a2cb98ec6b91354ac3997fdb997f9093f0" upstream="refs/heads/bringup/a17-mondrian-build-fingerprint-20261230" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project name="platform/packages/apps/DocumentsUI" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" remote="reborn-mondrian" revision="bd0e0bcb66b2692b4eeb645505afabd55b31dbbc" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telephony" />
-  <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="69102a6e970fcf91821440e45e1f936d37234705" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
+  <project path="packages/services/Telephony" name="packages_services_Telephony" remote="reborn-mondrian" revision="74540b504b8c7f5d56bfdae387f385cbd0f448a6" upstream="refs/heads/bringup/a17-mondrian-build-fingerprint-20261230" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/services/Telecomm" />
   <project path="packages/services/Telecomm" name="packages_services_Telecomm" remote="reborn-mondrian" revision="533d1a3dc191677ebe6ffccc0d48592acac6ced0" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/external/wpa_supplicant_8" />
@@ -296,7 +296,7 @@
   <remove-project name="platform/packages/apps/ThemePicker" />
   <project path="packages/apps/ThemePicker" name="packages_apps_ThemePicker" remote="reborn-mondrian" revision="ccfd468bf51216ff96496f9d37020d1bc20e0695" upstream="refs/heads/bringup/a17-mondrian-preview-shade-20261229" groups="pdk-fs,sysui-studio" />
   <remove-project name="frameworks_base" />
-  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="35510aafbd9b177eb3d1d9971352e8f5cfee3ded" upstream="refs/heads/bringup/a17-mondrian-status-bar-rate-20261230" groups="pdk,sysui-studio" />
+  <project path="frameworks/base" name="frameworks_base" remote="reborn-mondrian" revision="180feaa4ef7d4b4963d00a8899af5f346fdd89ce" upstream="refs/heads/bringup/a17-mondrian-build-fingerprint-20261230" groups="pdk,sysui-studio" />
   <remove-project name="platform/packages/modules/Nfc" />
   <project path="packages/modules/Nfc" name="packages_modules_Nfc" remote="reborn-mondrian" revision="e0b0670393ffde3d8ba05a60e7f962c4ff3e3066" upstream="refs/heads/bringup/a17-asb-2026-12-20261215" groups="pdk-cw-fs,pdk-fs" />
   <remove-project name="platform/packages/providers/TelephonyProvider" />
